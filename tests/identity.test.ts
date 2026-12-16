@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { getElement } from '../src/data';
+import { deriveIdentity } from '../src/physics/identity';
 import { atomIdentity } from '../src/scene/derived';
 
 const id = (protons: number, neutrons: number, electrons: number) => atomIdentity({ protons, neutrons, electrons });
@@ -35,9 +37,15 @@ describe('identidade do átomo', () => {
     expect(id(2, 2, 0)).toMatchObject({ case: 'bare-nucleus', label: 'Núcleo de hélio-4, sem elétrons', charge: 2 });
   });
 
-  it('não afirma "não observado" sem dados completos: mostra "dado indisponível"', () => {
-    // A semente não declara cobertura completa de nenhum Z.
-    expect(id(1, 5, 1).nuclideStatus.kind).toBe('unavailable');
-    expect(id(6, 8, 6).nuclideStatus.kind).toBe('unavailable');
+  it('com cobertura completa da IAEA, núcleo ausente da lista é "não observado"', () => {
+    expect(id(1, 9, 1).nuclideStatus.kind).toBe('not-observed');
+    expect(id(1, 9, 1).warnings.map((w) => w.code)).toContain('nuclide-not-observed');
+    expect(id(6, 8, 6).nuclideStatus.kind).toBe('radioactive');
+  });
+
+  it('sem cobertura completa, não afirma "não observado": mostra "dado indisponível"', () => {
+    const d = deriveIdentity({ protons: 1, neutrons: 9, electrons: 1, element: getElement(1), nuclide: { kind: 'unavailable' } });
+    expect(d.nuclideStatus.kind).toBe('unavailable');
+    expect(d.warnings.map((w) => w.code)).not.toContain('nuclide-not-observed');
   });
 });

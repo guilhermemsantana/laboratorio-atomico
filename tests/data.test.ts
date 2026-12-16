@@ -24,7 +24,8 @@ describe('dados embarcados', () => {
 
   it('a validação recusa estável com modo de decaimento', () => {
     const broken = structuredClone(nuclides);
-    broken.nuclides[0]!.decayModes = { value: [{ mode: 'alpha', branchingPercent: 100 }], source: 'nubase2020' };
+    const stable = broken.nuclides.find((n) => n.halfLife?.value.kind === 'stable')!;
+    stable.decayModes = { value: [{ mode: 'alpha', branchingPercent: 100 }], source: stable.halfLife!.source };
     expect(validateDatasets({ elements, nuclides: broken, constants }).some((e) => e.includes('estável'))).toBe(true);
   });
 
@@ -53,6 +54,25 @@ describe('adaptador IAEA', () => {
     expect(k40.bindingEnergyPerNucleonKeV?.value).toBeCloseTo(8538.0258);
   });
 
+  it('estável com decaimento só previsto (Se-80, beta duplo) fica sem modos', () => {
+    const se80 = parsed.find((n) => n.Z === 34 && n.N === 46)!;
+    expect(se80.halfLife?.value).toEqual({ kind: 'stable' });
+    expect(se80.decayModes?.value).toEqual([]);
+  });
+
+  it('limite de meia-vida (operator_hl = GT) não vira valor exato', () => {
+    const ne34 = parsed.find((n) => n.Z === 10 && n.N === 24)!;
+    expect(ne34.halfLife?.value).toEqual({ kind: 'radioactive', seconds: null, display: null });
+    expect(ne34.halfLife?.note).toContain('maior que 60 ns');
+    expect(ne34.decayModes?.value.map((d) => d.mode)).toEqual(['beta-minus', 'other', 'other']);
+  });
+
+  it('radioativo sem modo listado: modos indisponíveis; largura em MeV só em segundos', () => {
+    const h6 = parsed.find((n) => n.Z === 1 && n.N === 5)!;
+    expect(h6.halfLife?.value).toMatchObject({ kind: 'radioactive', display: null });
+    expect(h6.decayModes).toBeNull();
+  });
+
   it('mapeia códigos de decaimento', () => {
     expect(mapDecayMode('A')).toBe('alpha');
     expect(mapDecayMode('EC+B+')).toBe('beta-plus-or-electron-capture');
@@ -77,5 +97,18 @@ describe('adaptador PubChem', () => {
       meltingPointK: { value: 13.81 },
     });
     expect(map.get(6)).toMatchObject({ electronegativityPauling: null, yearDiscovered: { value: 'antiquity' }, meltingPointK: null });
+  });
+
+  it('estado e configuração previstos não viram medida', () => {
+    const json = JSON.stringify({
+      Table: {
+        Columns: { Column: ['AtomicNumber', 'StandardState', 'ElectronConfiguration'] },
+        Row: [{ Cell: ['118', 'Expected to be a Gas', '[Rn]7s2 7p6 5f14 6d10 (predicted)'] }],
+      },
+    });
+    const og = parsePubchem(json).get(118)!;
+    expect(og.standardState).toBeNull();
+    expect(og.groundStateConfiguration?.value).toBe('[Rn]7s2 7p6 5f14 6d10');
+    expect(og.groundStateConfiguration?.note).toMatch(/teórica/);
   });
 });
