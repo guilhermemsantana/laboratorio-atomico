@@ -90,8 +90,19 @@ export const NOBLE_GASES = [
   { symbol: 'Og', Z: 118 },
 ] as const;
 
-const nobleCore = (symbol: string): SubshellOccupancy[] | null => {
-  const g = NOBLE_GASES.find((x) => x.symbol === symbol);
+/**
+ * Cernes que não são gases nobres mas aparecem no NIST ASD ("[Cd] 5p1",
+ * "[Hg] 6p2"). Só aceitamos cernes de camada fechada cuja configuração, no
+ * próprio NIST, coincide com a ordem de Aufbau: Cd = [Kr] 4d¹⁰ 5s² e
+ * Hg = [Xe] 4f¹⁴ 5d¹⁰ 6s². O teste "dados embarcados" confere isso nos dados.
+ */
+export const EXTRA_CORES = [
+  { symbol: 'Cd', Z: 48 },
+  { symbol: 'Hg', Z: 80 },
+] as const;
+
+const coreOccupancy = (symbol: string): SubshellOccupancy[] | null => {
+  const g = [...NOBLE_GASES, ...EXTRA_CORES].find((x) => x.symbol === symbol);
   return g ? aufbauFill(g.Z) : null;
 };
 
@@ -101,7 +112,8 @@ export class ConfigurationParseError extends Error {}
 
 /**
  * Lê uma configuração no formato das fontes ("[Ar]3d5 4s1", "[He] 2s2 2p3",
- * "1s2", também com sobrescritos "1s² 2s¹"). Expande o cerne de gás nobre.
+ * "1s2", também com sobrescritos "1s² 2s¹"). Expande o cerne de gás nobre
+ * (e os cernes [Cd] e [Hg] usados pelo NIST, ver `EXTRA_CORES`).
  * Devolve os subníveis ocupados em ordem de camada.
  */
 export function parseConfiguration(text: string): SubshellOccupancy[] {
@@ -116,7 +128,7 @@ export function parseConfiguration(text: string): SubshellOccupancy[] {
   let rest = normalized;
   const core = /^\[([A-Z][a-z]?)\]/.exec(rest);
   if (core) {
-    const coreOcc = nobleCore(core[1] ?? '');
+    const coreOcc = coreOccupancy(core[1] ?? '');
     if (!coreOcc) throw new ConfigurationParseError(`Cerne desconhecido [${core[1]}] em "${text}"`);
     coreOcc.forEach(add);
     rest = rest.slice(core[0].length);
@@ -296,7 +308,7 @@ export interface ConfigurationInput {
   Z: number;
   electrons: number;
   /** Configuração do átomo neutro nos dados, como em `Element.groundStateConfiguration`. */
-  neutralFromData: { value: string; source: string; note?: string } | null;
+  neutralFromData: { value: string; source: string; note?: string; predicted?: boolean } | null;
   /**
    * Configuração do cátion +1 nos dados (`Element.cationGroundStateConfiguration`), quando houver.
    * Com elétrons = Z − 1 ela vale no lugar da regra didática (decisão D11).
@@ -372,7 +384,8 @@ export function electronConfiguration({
   } else if (neutral && neutralFromData) {
     source = neutralFromData.source;
     sourceText = neutralFromData.value;
-    const theoretical = neutralFromData.note !== undefined;
+    // `predicted: true` marca valor teórico; dados antigos sem o campo usavam só a nota.
+    const theoretical = neutralFromData.predicted ?? neutralFromData.note !== undefined;
     if (electrons === Z) {
       occ = neutral;
       basis = theoretical ? 'data-theoretical' : 'data';

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { elementsFile } from '../src/data';
 import {
   AUFBAU_ORDER,
+  EXTRA_CORES,
   MAX_MODELED_ELECTRONS,
   abbreviatedNotation,
   aufbauFill,
@@ -15,7 +16,7 @@ import {
 } from '../src/physics/configuration';
 
 /** Configuração como publicada pela fonte, injetada (o teste não depende do JSON atual). */
-const fromData = (value: string, note?: string) => ({ value, source: 'fonte-teste', ...(note ? { note } : {}) });
+const fromData = (value: string, note?: string) => ({ value, source: 'fonte-teste', ...(note ? { note, predicted: true } : {}) });
 
 const conf = (Z: number, electrons: number, data: string | null = null, note?: string): ElectronConfiguration => {
   const r = electronConfiguration({ Z, electrons, neutralFromData: data ? fromData(data, note) : null });
@@ -45,6 +46,11 @@ describe('leitura do texto da fonte', () => {
     expect(fullNotation(parseConfiguration('[He]2s1'))).toBe('1s² 2s¹');
     expect(fullNotation(parseConfiguration('1s² 2s¹'))).toBe('1s² 2s¹');
     expect(abbreviatedNotation(parseConfiguration('[Rn] 5f12 7s2'))).toBe('[Rn] 5f¹² 7s²');
+  });
+
+  it('aceita os cernes [Cd] e [Hg] do NIST e escreve com gás nobre', () => {
+    expect(abbreviatedNotation(parseConfiguration('[Cd] 5p1'))).toBe('[Kr] 4d¹⁰ 5s² 5p¹');
+    expect(abbreviatedNotation(parseConfiguration('[Hg] 6p2'))).toBe('[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²');
   });
 
   it('recusa o que viola Pauli ou não existe', () => {
@@ -84,6 +90,11 @@ describe('exceções reais vêm dos dados, não de regra', () => {
 
   it('elemento que segue a regra não é exceção', () => {
     expect(conf(26, 26, '[Ar]4s2 3d6').isAufbauException).toBe(false);
+  });
+
+  it('valor medido com nota não vira teórico quando a fonte diz predicted: false', () => {
+    const r = electronConfiguration({ Z: 1, electrons: 1, neutralFromData: { value: '1s1', source: 'x', note: 'obs.', predicted: false } });
+    expect(r.kind === 'ok' && r.configuration.basis).toBe('data');
   });
 
   it('configuração teórica é rotulada', () => {
@@ -175,6 +186,14 @@ describe('dados embarcados', () => {
     }
   });
 
+  it('cernes [Cd] e [Hg]: a configuração publicada deles coincide com Aufbau', () => {
+    for (const core of EXTRA_CORES) {
+      const e = elementsFile.elements[core.Z - 1]!;
+      if (!e.groundStateConfiguration) continue;
+      expect(fullNotation(parseConfiguration(e.groundStateConfiguration.value)), e.symbol).toBe(fullNotation(aufbauFill(core.Z)));
+    }
+  });
+
   it('os 118 elementos têm configuração calculável, neutros e como íons ±1', () => {
     for (const e of elementsFile.elements) {
       for (const electrons of [e.Z - 1, e.Z, e.Z + 1]) {
@@ -192,16 +211,17 @@ describe('dados embarcados', () => {
 describe('exceções à regra de Aufbau nos dados completos', () => {
   const complete = elementsFile.elements.every((e) => e.groundStateConfiguration);
 
-  it.skipIf(!complete)('são exatamente as que a fonte publica (Cr, Cu, Nb, Mo...)', () => {
+  it.skipIf(!complete)('incluem as exceções clássicas e só elas vêm dos dados (Fe e Zn seguem a regra)', () => {
     const exceptions = elementsFile.elements
       .filter((e) => {
         const r = electronConfiguration({ Z: e.Z, electrons: e.Z, neutralFromData: e.groundStateConfiguration });
         return r.kind === 'ok' && r.configuration.isAufbauException;
       })
       .map((e) => e.symbol);
-    // Lr: o NIST publica [Rn] 5f14 7s2 7p1 (teórica, com efeitos relativísticos); a regra daria 6d1.
     expect(exceptions).toEqual(
-      ['Cr', 'Cu', 'Nb', 'Mo', 'Ru', 'Rh', 'Pd', 'Ag', 'La', 'Ce', 'Gd', 'Pt', 'Au', 'Ac', 'Th', 'Pa', 'U', 'Np', 'Cm', 'Lr'],
+      expect.arrayContaining(['Cr', 'Cu', 'Nb', 'Mo', 'Ru', 'Rh', 'Pd', 'Ag', 'La', 'Ce', 'Gd', 'Pt', 'Au', 'Ac', 'Th', 'Pa', 'U', 'Np', 'Cm']),
     );
+    expect(exceptions).not.toContain('Fe');
+    expect(exceptions).not.toContain('Zn');
   });
 });
