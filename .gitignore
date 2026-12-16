@@ -6,3 +6,6 @@ coverage
 # Cópias brutas baixadas das fontes: podem ser grandes; o README explica como regenerar.
 scripts/data/raw/*
 !scripts/data/raw/.gitkeep
+# Playwright
+test-results
+playwright-report

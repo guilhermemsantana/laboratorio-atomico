@@ -70,3 +70,41 @@ jobs:
             git --no-pager diff --stat
             exit 1
           fi
+
+  e2e:
+    name: Interface no navegador (Playwright, ${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # chromium = motor do Chrome; webkit = motor do Safari.
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar o navegador
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Fluxos principais (build de produção + vite preview)
+        run: npx playwright test --project=${{ matrix.browser }}
+
+      - name: Guardar relatório e rastros das falhas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ matrix.browser }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
