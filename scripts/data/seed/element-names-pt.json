@@ -1,0 +1,595 @@
+{
+ "_comment": "Nomes em português do Brasil e símbolos IUPAC dos 118 elementos. Transcrição manual; revisar grafias regionais (ex.: Cromo/Crômio) na frente E.",
+ "elements": [
+  {
+   "Z": 1,
+   "symbol": "H",
+   "name": "Hidrogênio"
+  },
+  {
+   "Z": 2,
+   "symbol": "He",
+   "name": "Hélio"
+  },
+  {
+   "Z": 3,
+   "symbol": "Li",
+   "name": "Lítio"
+  },
+  {
+   "Z": 4,
+   "symbol": "Be",
+   "name": "Berílio"
+  },
+  {
+   "Z": 5,
+   "symbol": "B",
+   "name": "Boro"
+  },
+  {
+   "Z": 6,
+   "symbol": "C",
+   "name": "Carbono"
+  },
+  {
+   "Z": 7,
+   "symbol": "N",
+   "name": "Nitrogênio"
+  },
+  {
+   "Z": 8,
+   "symbol": "O",
+   "name": "Oxigênio"
+  },
+  {
+   "Z": 9,
+   "symbol": "F",
+   "name": "Flúor"
+  },
+  {
+   "Z": 10,
+   "symbol": "Ne",
+   "name": "Neônio"
+  },
+  {
+   "Z": 11,
+   "symbol": "Na",
+   "name": "Sódio"
+  },
+  {
+   "Z": 12,
+   "symbol": "Mg",
+   "name": "Magnésio"
+  },
+  {
+   "Z": 13,
+   "symbol": "Al",
+   "name": "Alumínio"
+  },
+  {
+   "Z": 14,
+   "symbol": "Si",
+   "name": "Silício"
+  },
+  {
+   "Z": 15,
+   "symbol": "P",
+   "name": "Fósforo"
+  },
+  {
+   "Z": 16,
+   "symbol": "S",
+   "name": "Enxofre"
+  },
+  {
+   "Z": 17,
+   "symbol": "Cl",
+   "name": "Cloro"
+  },
+  {
+   "Z": 18,
+   "symbol": "Ar",
+   "name": "Argônio"
+  },
+  {
+   "Z": 19,
+   "symbol": "K",
+   "name": "Potássio"
+  },
+  {
+   "Z": 20,
+   "symbol": "Ca",
+   "name": "Cálcio"
+  },
+  {
+   "Z": 21,
+   "symbol": "Sc",
+   "name": "Escândio"
+  },
+  {
+   "Z": 22,
+   "symbol": "Ti",
+   "name": "Titânio"
+  },
+  {
+   "Z": 23,
+   "symbol": "V",
+   "name": "Vanádio"
+  },
+  {
+   "Z": 24,
+   "symbol": "Cr",
+   "name": "Cromo"
+  },
+  {
+   "Z": 25,
+   "symbol": "Mn",
+   "name": "Manganês"
+  },
+  {
+   "Z": 26,
+   "symbol": "Fe",
+   "name": "Ferro"
+  },
+  {
+   "Z": 27,
+   "symbol": "Co",
+   "name": "Cobalto"
+  },
+  {
+   "Z": 28,
+   "symbol": "Ni",
+   "name": "Níquel"
+  },
+  {
+   "Z": 29,
+   "symbol": "Cu",
+   "name": "Cobre"
+  },
+  {
+   "Z": 30,
+   "symbol": "Zn",
+   "name": "Zinco"
+  },
+  {
+   "Z": 31,
+   "symbol": "Ga",
+   "name": "Gálio"
+  },
+  {
+   "Z": 32,
+   "symbol": "Ge",
+   "name": "Germânio"
+  },
+  {
+   "Z": 33,
+   "symbol": "As",
+   "name": "Arsênio"
+  },
+  {
+   "Z": 34,
+   "symbol": "Se",
+   "name": "Selênio"
+  },
+  {
+   "Z": 35,
+   "symbol": "Br",
+   "name": "Bromo"
+  },
+  {
+   "Z": 36,
+   "symbol": "Kr",
+   "name": "Criptônio"
+  },
+  {
+   "Z": 37,
+   "symbol": "Rb",
+   "name": "Rubídio"
+  },
+  {
+   "Z": 38,
+   "symbol": "Sr",
+   "name": "Estrôncio"
+  },
+  {
+   "Z": 39,
+   "symbol": "Y",
+   "name": "Ítrio"
+  },
+  {
+   "Z": 40,
+   "symbol": "Zr",
+   "name": "Zircônio"
+  },
+  {
+   "Z": 41,
+   "symbol": "Nb",
+   "name": "Nióbio"
+  },
+  {
+   "Z": 42,
+   "symbol": "Mo",
+   "name": "Molibdênio"
+  },
+  {
+   "Z": 43,
+   "symbol": "Tc",
+   "name": "Tecnécio"
+  },
+  {
+   "Z": 44,
+   "symbol": "Ru",
+   "name": "Rutênio"
+  },
+  {
+   "Z": 45,
+   "symbol": "Rh",
+   "name": "Ródio"
+  },
+  {
+   "Z": 46,
+   "symbol": "Pd",
+   "name": "Paládio"
+  },
+  {
+   "Z": 47,
+   "symbol": "Ag",
+   "name": "Prata"
+  },
+  {
+   "Z": 48,
+   "symbol": "Cd",
+   "name": "Cádmio"
+  },
+  {
+   "Z": 49,
+   "symbol": "In",
+   "name": "Índio"
+  },
+  {
+   "Z": 50,
+   "symbol": "Sn",
+   "name": "Estanho"
+  },
+  {
+   "Z": 51,
+   "symbol": "Sb",
+   "name": "Antimônio"
+  },
+  {
+   "Z": 52,
+   "symbol": "Te",
+   "name": "Telúrio"
+  },
+  {
+   "Z": 53,
+   "symbol": "I",
+   "name": "Iodo"
+  },
+  {
+   "Z": 54,
+   "symbol": "Xe",
+   "name": "Xenônio"
+  },
+  {
+   "Z": 55,
+   "symbol": "Cs",
+   "name": "Césio"
+  },
+  {
+   "Z": 56,
+   "symbol": "Ba",
+   "name": "Bário"
+  },
+  {
+   "Z": 57,
+   "symbol": "La",
+   "name": "Lantânio"
+  },
+  {
+   "Z": 58,
+   "symbol": "Ce",
+   "name": "Cério"
+  },
+  {
+   "Z": 59,
+   "symbol": "Pr",
+   "name": "Praseodímio"
+  },
+  {
+   "Z": 60,
+   "symbol": "Nd",
+   "name": "Neodímio"
+  },
+  {
+   "Z": 61,
+   "symbol": "Pm",
+   "name": "Promécio"
+  },
+  {
+   "Z": 62,
+   "symbol": "Sm",
+   "name": "Samário"
+  },
+  {
+   "Z": 63,
+   "symbol": "Eu",
+   "name": "Európio"
+  },
+  {
+   "Z": 64,
+   "symbol": "Gd",
+   "name": "Gadolínio"
+  },
+  {
+   "Z": 65,
+   "symbol": "Tb",
+   "name": "Térbio"
+  },
+  {
+   "Z": 66,
+   "symbol": "Dy",
+   "name": "Disprósio"
+  },
+  {
+   "Z": 67,
+   "symbol": "Ho",
+   "name": "Hólmio"
+  },
+  {
+   "Z": 68,
+   "symbol": "Er",
+   "name": "Érbio"
+  },
+  {
+   "Z": 69,
+   "symbol": "Tm",
+   "name": "Túlio"
+  },
+  {
+   "Z": 70,
+   "symbol": "Yb",
+   "name": "Itérbio"
+  },
+  {
+   "Z": 71,
+   "symbol": "Lu",
+   "name": "Lutécio"
+  },
+  {
+   "Z": 72,
+   "symbol": "Hf",
+   "name": "Háfnio"
+  },
+  {
+   "Z": 73,
+   "symbol": "Ta",
+   "name": "Tântalo"
+  },
+  {
+   "Z": 74,
+   "symbol": "W",
+   "name": "Tungstênio"
+  },
+  {
+   "Z": 75,
+   "symbol": "Re",
+   "name": "Rênio"
+  },
+  {
+   "Z": 76,
+   "symbol": "Os",
+   "name": "Ósmio"
+  },
+  {
+   "Z": 77,
+   "symbol": "Ir",
+   "name": "Irídio"
+  },
+  {
+   "Z": 78,
+   "symbol": "Pt",
+   "name": "Platina"
+  },
+  {
+   "Z": 79,
+   "symbol": "Au",
+   "name": "Ouro"
+  },
+  {
+   "Z": 80,
+   "symbol": "Hg",
+   "name": "Mercúrio"
+  },
+  {
+   "Z": 81,
+   "symbol": "Tl",
+   "name": "Tálio"
+  },
+  {
+   "Z": 82,
+   "symbol": "Pb",
+   "name": "Chumbo"
+  },
+  {
+   "Z": 83,
+   "symbol": "Bi",
+   "name": "Bismuto"
+  },
+  {
+   "Z": 84,
+   "symbol": "Po",
+   "name": "Polônio"
+  },
+  {
+   "Z": 85,
+   "symbol": "At",
+   "name": "Astato"
+  },
+  {
+   "Z": 86,
+   "symbol": "Rn",
+   "name": "Radônio"
+  },
+  {
+   "Z": 87,
+   "symbol": "Fr",
+   "name": "Frâncio"
+  },
+  {
+   "Z": 88,
+   "symbol": "Ra",
+   "name": "Rádio"
+  },
+  {
+   "Z": 89,
+   "symbol": "Ac",
+   "name": "Actínio"
+  },
+  {
+   "Z": 90,
+   "symbol": "Th",
+   "name": "Tório"
+  },
+  {
+   "Z": 91,
+   "symbol": "Pa",
+   "name": "Protactínio"
+  },
+  {
+   "Z": 92,
+   "symbol": "U",
+   "name": "Urânio"
+  },
+  {
+   "Z": 93,
+   "symbol": "Np",
+   "name": "Netúnio"
+  },
+  {
+   "Z": 94,
+   "symbol": "Pu",
+   "name": "Plutônio"
+  },
+  {
+   "Z": 95,
+   "symbol": "Am",
+   "name": "Amerício"
+  },
+  {
+   "Z": 96,
+   "symbol": "Cm",
+   "name": "Cúrio"
+  },
+  {
+   "Z": 97,
+   "symbol": "Bk",
+   "name": "Berquélio"
+  },
+  {
+   "Z": 98,
+   "symbol": "Cf",
+   "name": "Califórnio"
+  },
+  {
+   "Z": 99,
+   "symbol": "Es",
+   "name": "Einstênio"
+  },
+  {
+   "Z": 100,
+   "symbol": "Fm",
+   "name": "Férmio"
+  },
+  {
+   "Z": 101,
+   "symbol": "Md",
+   "name": "Mendelévio"
+  },
+  {
+   "Z": 102,
+   "symbol": "No",
+   "name": "Nobélio"
+  },
+  {
+   "Z": 103,
+   "symbol": "Lr",
+   "name": "Laurêncio"
+  },
+  {
+   "Z": 104,
+   "symbol": "Rf",
+   "name": "Rutherfórdio"
+  },
+  {
+   "Z": 105,
+   "symbol": "Db",
+   "name": "Dúbnio"
+  },
+  {
+   "Z": 106,
+   "symbol": "Sg",
+   "name": "Seabórgio"
+  },
+  {
+   "Z": 107,
+   "symbol": "Bh",
+   "name": "Bóhrio"
+  },
+  {
+   "Z": 108,
+   "symbol": "Hs",
+   "name": "Hássio"
+  },
+  {
+   "Z": 109,
+   "symbol": "Mt",
+   "name": "Meitnério"
+  },
+  {
+   "Z": 110,
+   "symbol": "Ds",
+   "name": "Darmstádio"
+  },
+  {
+   "Z": 111,
+   "symbol": "Rg",
+   "name": "Roentgênio"
+  },
+  {
+   "Z": 112,
+   "symbol": "Cn",
+   "name": "Copernício"
+  },
+  {
+   "Z": 113,
+   "symbol": "Nh",
+   "name": "Nihônio"
+  },
+  {
+   "Z": 114,
+   "symbol": "Fl",
+   "name": "Fleróvio"
+  },
+  {
+   "Z": 115,
+   "symbol": "Mc",
+   "name": "Moscóvio"
+  },
+  {
+   "Z": 116,
+   "symbol": "Lv",
+   "name": "Livermório"
+  },
+  {
+   "Z": 117,
+   "symbol": "Ts",
+   "name": "Tenesso"
+  },
+  {
+   "Z": 118,
+   "symbol": "Og",
+   "name": "Oganessônio"
+  }
+ ]
+}

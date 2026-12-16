@@ -1,0 +1,133 @@
+{
+  "header": {
+    "schemaVersion": 1,
+    "dataVersion": "2026.12-1",
+    "generatedAt": "2026-12-16T15:24:45.342Z",
+    "sources": [
+      {
+        "id": "ame2020",
+        "name": "AME2020: Avaliação de massas atômicas",
+        "url": "https://www-nds.iaea.org/amdc/",
+        "version": "AME2020",
+        "license": "CC BY 3.0 (artigo publicado em Chinese Physics C)",
+        "citation": "M. Wang et al., The AME 2020 atomic mass evaluation (II), Chinese Phys. C 45, 030003 (2021)",
+        "accessedAt": "2026-12-16",
+        "provenance": "manual-transcription"
+      },
+      {
+        "id": "ciaaw-isotopic-2013",
+        "name": "CIAAW/IUPAC: Composições isotópicas dos elementos 2013",
+        "url": "https://www.ciaaw.org/isotopic-abundances.htm",
+        "version": "2013",
+        "license": "© CIAAW/IUPAC. Uso educativo livre com referência completa",
+        "citation": "J. Meija et al., Isotopic compositions of the elements 2013 (IUPAC Technical Report), Pure Appl. Chem. 88, 293–306 (2016)",
+        "accessedAt": "2026-12-16",
+        "provenance": "manual-transcription"
+      },
+      {
+        "id": "nubase2020",
+        "name": "NUBASE2020: Propriedades nucleares (meias-vidas e decaimentos)",
+        "url": "https://www-nds.iaea.org/amdc/",
+        "version": "NUBASE2020",
+        "license": "CC BY 3.0 (artigo publicado em Chinese Physics C)",
+        "citation": "F. G. Kondev et al., The NUBASE2020 evaluation of nuclear physics properties, Chinese Phys. C 45, 030001 (2021)",
+        "accessedAt": "2026-12-16",
+        "provenance": "manual-transcription"
+      }
+    ]
+  },
+  "completeCoverageZ": [],
+  "nuclides": [
+    {
+      "Z": 1,
+      "N": 0,
+      "atomicMassU": {
+        "value": 1.00782503223,
+        "source": "ame2020"
+      },
+      "naturalAbundancePercent": {
+        "value": {
+          "value": null,
+          "range": [
+            99.972,
+            99.999
+          ]
+        },
+        "source": "ciaaw-isotopic-2013",
+        "note": "Faixa de variação natural da fração molar."
+      },
+      "halfLife": {
+        "value": {
+          "kind": "stable"
+        },
+        "source": "nubase2020"
+      },
+      "decayModes": {
+        "value": [],
+        "source": "nubase2020"
+      },
+      "bindingEnergyPerNucleonKeV": null
+    },
+    {
+      "Z": 1,
+      "N": 1,
+      "atomicMassU": {
+        "value": 2.01410177812,
+        "source": "ame2020"
+      },
+      "naturalAbundancePercent": {
+        "value": {
+          "value": null,
+          "range": [
+            0.001,
+            0.028
+          ]
+        },
+        "source": "ciaaw-isotopic-2013",
+        "note": "Faixa de variação natural da fração molar."
+      },
+      "halfLife": {
+        "value": {
+          "kind": "stable"
+        },
+        "source": "nubase2020"
+      },
+      "decayModes": {
+        "value": [],
+        "source": "nubase2020"
+      },
+      "bindingEnergyPerNucleonKeV": null
+    },
+    {
+      "Z": 1,
+      "N": 2,
+      "atomicMassU": {
+        "value": 3.01604928132,
+        "source": "ame2020"
+      },
+      "naturalAbundancePercent": null,
+      "halfLife": {
+        "value": {
+          "kind": "radioactive",
+          "seconds": 388781329,
+          "display": {
+            "value": 12.32,
+            "unit": "anos"
+          }
+        },
+        "source": "nubase2020",
+        "note": "Segundos calculados com 1 ano = 365,2422 dias, a convenção da NUBASE."
+      },
+      "decayModes": {
+        "value": [
+          {
+            "mode": "beta-minus",
+            "branchingPercent": 100
+          }
+        ],
+        "source": "nubase2020"
+      },
+      "bindingEnergyPerNucleonKeV": null
+    }
+  ]
+}

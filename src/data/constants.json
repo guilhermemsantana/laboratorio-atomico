@@ -1,0 +1,42 @@
+{
+  "header": {
+    "schemaVersion": 1,
+    "dataVersion": "2026.12-1",
+    "generatedAt": "2026-12-16T15:24:45.342Z",
+    "sources": [
+      {
+        "id": "codata-2022",
+        "name": "CODATA 2022: Constantes físicas fundamentais (NIST)",
+        "url": "https://physics.nist.gov/cuu/Constants/",
+        "version": "CODATA 2022",
+        "license": "Valores recomendados publicados pelo NIST/CODATA; citação recomendada",
+        "citation": "P. J. Mohr et al., CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97, 025002 (2025)",
+        "accessedAt": "2026-12-16",
+        "provenance": "manual-transcription"
+      }
+    ]
+  },
+  "constants": {
+    "bohrRadius": {
+      "label": "Raio de Bohr a₀",
+      "value": 5.29177210544e-11,
+      "unit": "m",
+      "uncertainty": 8.2e-21,
+      "source": "codata-2022"
+    },
+    "protonRmsChargeRadius": {
+      "label": "Raio de carga do próton",
+      "value": 8.4075e-16,
+      "unit": "m",
+      "uncertainty": 6.4e-19,
+      "source": "codata-2022"
+    },
+    "rydbergConstant": {
+      "label": "Constante de Rydberg R∞",
+      "value": 10973731.568157,
+      "unit": "m⁻¹",
+      "uncertainty": 0.000012,
+      "source": "codata-2022"
+    }
+  }
+}
