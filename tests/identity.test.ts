@@ -25,7 +25,7 @@ describe('identidade do átomo', () => {
 
   it('íons: cátion e ânion', () => {
     expect(id(11, 12, 10).label).toBe('Íon sódio Na⁺');
-    expect(id(1, 0, 2).label).toBe('Íon hidrogênio H⁻');
+    expect(id(1, 0, 2).label).toBe('Íon hidreto H⁻');
     expect(id(8, 8, 10).warnings.map((w) => w.code)).toContain('multiply-charged-anion');
     expect(id(26, 30, 24).charge).toBe(2);
   });
