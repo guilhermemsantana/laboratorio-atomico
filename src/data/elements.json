@@ -2,7 +2,7 @@
   "header": {
     "schemaVersion": 1,
     "dataVersion": "2026.12-2",
-    "generatedAt": "2026-12-16T20:26:04.223Z",
+    "generatedAt": "2026-12-16T20:28:03.165Z",
     "sources": [
       {
         "id": "element-names-pt",
@@ -183,7 +183,8 @@
       "groundStateConfiguration": {
         "value": "1s1",
         "source": "nist-asd"
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 2,
@@ -258,6 +259,10 @@
       },
       "groundStateConfiguration": {
         "value": "1s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s1",
         "source": "nist-asd"
       }
     },
@@ -345,6 +350,10 @@
       "groundStateConfiguration": {
         "value": "1s2 2s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s2",
+        "source": "nist-asd"
       }
     },
     {
@@ -423,6 +432,10 @@
       },
       "groundStateConfiguration": {
         "value": "1s2 2s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s2 2s1",
         "source": "nist-asd"
       }
     },
@@ -509,6 +522,10 @@
       },
       "groundStateConfiguration": {
         "value": "1s2 2s2 2p1",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s2 2s2",
         "source": "nist-asd"
       }
     },
@@ -597,6 +614,10 @@
       },
       "groundStateConfiguration": {
         "value": "1s2 2s2 2p2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s2 2s2 2p1",
         "source": "nist-asd"
       }
     },
@@ -688,6 +709,10 @@
       "groundStateConfiguration": {
         "value": "1s2 2s2 2p3",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s2 2s2 2p2",
+        "source": "nist-asd"
       }
     },
     {
@@ -774,6 +799,10 @@
       "groundStateConfiguration": {
         "value": "1s2 2s2 2p4",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s2 2s2 2p3",
+        "source": "nist-asd"
       }
     },
     {
@@ -856,6 +885,10 @@
       "groundStateConfiguration": {
         "value": "1s2 2s2 2p5",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s2 2s2 2p4",
+        "source": "nist-asd"
       }
     },
     {
@@ -931,6 +964,10 @@
       },
       "groundStateConfiguration": {
         "value": "1s2 2s2 2p6",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s2 2s2 2p5",
         "source": "nist-asd"
       }
     },
@@ -1013,6 +1050,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ne] 3s1",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "1s2 2s2 2p6",
         "source": "nist-asd"
       }
     },
@@ -1097,6 +1138,10 @@
       "groundStateConfiguration": {
         "value": "[Ne] 3s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ne] 3s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -1178,6 +1223,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ne] 3s2 3p1",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ne] 3s2",
         "source": "nist-asd"
       }
     },
@@ -1267,6 +1316,10 @@
       "groundStateConfiguration": {
         "value": "[Ne] 3s2 3p2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ne] 3s2 3p1",
+        "source": "nist-asd"
       }
     },
     {
@@ -1350,6 +1403,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ne] 3s2 3p3",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ne] 3s2 3p2",
         "source": "nist-asd"
       }
     },
@@ -1438,6 +1495,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ne] 3s2 3p4",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ne] 3s2 3p3",
         "source": "nist-asd"
       }
     },
@@ -1528,6 +1589,10 @@
       "groundStateConfiguration": {
         "value": "[Ne] 3s2 3p5",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ne] 3s2 3p4",
+        "source": "nist-asd"
       }
     },
     {
@@ -1607,6 +1672,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ne] 3s2 3p6",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ne] 3s2 3p5",
         "source": "nist-asd"
       }
     },
@@ -1690,6 +1759,10 @@
       "groundStateConfiguration": {
         "value": "[Ar] 4s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ne] 3s2 3p6",
+        "source": "nist-asd"
       }
     },
     {
@@ -1768,6 +1841,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ar] 4s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 4s1",
         "source": "nist-asd"
       }
     },
@@ -1850,6 +1927,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ar] 3d1 4s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d1 4s1",
         "source": "nist-asd"
       }
     },
@@ -1934,6 +2015,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ar] 3d2 4s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d2 4s1",
         "source": "nist-asd"
       }
     },
@@ -2020,6 +2105,10 @@
       "groundStateConfiguration": {
         "value": "[Ar] 3d3 4s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d4",
+        "source": "nist-asd"
       }
     },
     {
@@ -2104,6 +2193,10 @@
       "groundStateConfiguration": {
         "value": "[Ar] 3d5 4s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d5",
+        "source": "nist-asd"
       }
     },
     {
@@ -2185,6 +2278,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ar] 3d5 4s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d5 4s1",
         "source": "nist-asd"
       }
     },
@@ -2269,6 +2366,10 @@
       "groundStateConfiguration": {
         "value": "[Ar] 3d6 4s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d6 4s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -2351,6 +2452,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ar] 3d7 4s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d8",
         "source": "nist-asd"
       }
     },
@@ -2435,6 +2540,10 @@
       "groundStateConfiguration": {
         "value": "[Ar] 3d8 4s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d9",
+        "source": "nist-asd"
       }
     },
     {
@@ -2518,6 +2627,10 @@
       "groundStateConfiguration": {
         "value": "[Ar] 3d10 4s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d10",
+        "source": "nist-asd"
       }
     },
     {
@@ -2596,6 +2709,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ar] 3d10 4s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d10 4s1",
         "source": "nist-asd"
       }
     },
@@ -2679,6 +2796,10 @@
       "groundStateConfiguration": {
         "value": "[Ar] 3d10 4s2 4p1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d10 4s2",
+        "source": "nist-asd"
       }
     },
     {
@@ -2761,6 +2882,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ar] 3d10 4s2 4p2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d10 4s2 4p1",
         "source": "nist-asd"
       }
     },
@@ -2846,6 +2971,10 @@
       "groundStateConfiguration": {
         "value": "[Ar] 3d10 4s2 4p3",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d10 4s2 4p2",
+        "source": "nist-asd"
       }
     },
     {
@@ -2929,6 +3058,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ar] 3d10 4s2 4p4",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d10 4s2 4p3",
         "source": "nist-asd"
       }
     },
@@ -3019,6 +3152,10 @@
       "groundStateConfiguration": {
         "value": "[Ar] 3d10 4s2 4p5",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d10 4s2 4p4",
+        "source": "nist-asd"
       }
     },
     {
@@ -3097,6 +3234,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Ar] 3d10 4s2 4p6",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d10 4s2 4p5",
         "source": "nist-asd"
       }
     },
@@ -3180,6 +3321,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 5s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Ar] 3d10 4s2 4p6",
+        "source": "nist-asd"
       }
     },
     {
@@ -3258,6 +3403,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Kr] 5s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 5s1",
         "source": "nist-asd"
       }
     },
@@ -3341,6 +3490,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 4d1 5s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 5s2",
+        "source": "nist-asd"
       }
     },
     {
@@ -3422,6 +3575,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Kr] 4d2 5s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d2 5s1",
         "source": "nist-asd"
       }
     },
@@ -3506,6 +3663,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 4d4 5s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d4",
+        "source": "nist-asd"
       }
     },
     {
@@ -3588,6 +3749,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 4d5 5s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d5",
+        "source": "nist-asd"
       }
     },
     {
@@ -3662,6 +3827,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Kr] 4d5 5s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d5 5s1",
         "source": "nist-asd"
       }
     },
@@ -3745,6 +3914,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 4d7 5s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d7",
+        "source": "nist-asd"
       }
     },
     {
@@ -3826,6 +3999,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Kr] 4d8 5s1",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d8",
         "source": "nist-asd"
       }
     },
@@ -3910,6 +4087,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 4d10",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d9",
+        "source": "nist-asd"
       }
     },
     {
@@ -3992,6 +4173,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 4d10 5s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d10",
+        "source": "nist-asd"
       }
     },
     {
@@ -4070,6 +4255,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Kr] 4d10 5s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d10 5s1",
         "source": "nist-asd"
       }
     },
@@ -4153,6 +4342,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 4d10 5s2 5p1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d10 5s2",
+        "source": "nist-asd"
       }
     },
     {
@@ -4235,6 +4428,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Kr] 4d10 5s2 5p2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d10 5s2 5p1",
         "source": "nist-asd"
       }
     },
@@ -4320,6 +4517,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 4d10 5s2 5p3",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d10 5s2 5p2",
+        "source": "nist-asd"
       }
     },
     {
@@ -4403,6 +4604,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Kr] 4d10 5s2 5p4",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d10 5s2 5p3",
         "source": "nist-asd"
       }
     },
@@ -4489,6 +4694,10 @@
       "groundStateConfiguration": {
         "value": "[Kr] 4d10 5s2 5p5",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d10 5s2 5p4",
+        "source": "nist-asd"
       }
     },
     {
@@ -4567,6 +4776,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Kr] 4d10 5s2 5p6",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d10 5s2 5p5",
         "source": "nist-asd"
       }
     },
@@ -4650,6 +4863,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 6s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Kr] 4d10 5s2 5p6",
+        "source": "nist-asd"
       }
     },
     {
@@ -4728,6 +4945,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 6s1",
         "source": "nist-asd"
       }
     },
@@ -4809,6 +5030,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 5d1 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 5d2",
+        "source": "nist-asd"
       }
     },
     {
@@ -4889,6 +5114,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f1 5d1 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f1 5d2",
+        "source": "nist-asd"
       }
     },
     {
@@ -4964,6 +5193,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f3 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f3 6s1",
         "source": "nist-asd"
       }
     },
@@ -5041,6 +5274,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f4 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f4 6s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -5104,6 +5341,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f5 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f5 6s1",
         "source": "nist-asd"
       }
     },
@@ -5182,6 +5423,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f6 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f6 6s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -5255,6 +5500,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f7 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f7 6s1",
         "source": "nist-asd"
       }
     },
@@ -5332,6 +5581,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f7 5d1 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f7 5d1 6s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -5404,6 +5657,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f9 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f9 6s1",
         "source": "nist-asd"
       }
     },
@@ -5481,6 +5738,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f10 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f10 6s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -5556,6 +5817,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f11 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f11 6s1",
         "source": "nist-asd"
       }
     },
@@ -5633,6 +5898,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f12 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f12 6s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -5709,6 +5978,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f13 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f13 6s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -5782,6 +6055,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 6s1",
         "source": "nist-asd"
       }
     },
@@ -5859,6 +6136,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d1 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 6s2",
         "source": "nist-asd"
       }
     },
@@ -5938,6 +6219,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d2 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d1 6s2",
         "source": "nist-asd"
       }
     },
@@ -6021,6 +6306,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d3 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d3 6s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -6102,6 +6391,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d4 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d4 6s1",
         "source": "nist-asd"
       }
     },
@@ -6187,6 +6480,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d5 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d5 6s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -6269,6 +6566,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d6 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d6 6s1",
         "source": "nist-asd"
       }
     },
@@ -6353,6 +6654,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d7 6s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d7 6s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -6435,6 +6740,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d9 6s1",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d9",
         "source": "nist-asd"
       }
     },
@@ -6519,6 +6828,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d10 6s1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d10",
+        "source": "nist-asd"
       }
     },
     {
@@ -6598,6 +6911,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d10 6s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d10 6s1",
         "source": "nist-asd"
       }
     },
@@ -6686,6 +7003,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d10 6s2 6p1",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d10 6s2",
+        "source": "nist-asd"
       }
     },
     {
@@ -6773,6 +7094,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d10 6s2 6p2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d10 6s2 6p1",
+        "source": "nist-asd"
       }
     },
     {
@@ -6856,6 +7181,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d10 6s2 6p3",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d10 6s2 6p2",
+        "source": "nist-asd"
       }
     },
     {
@@ -6929,6 +7258,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d10 6s2 6p4",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d10 6s2 6p3",
         "source": "nist-asd"
       }
     },
@@ -7004,6 +7337,10 @@
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d10 6s2 6p5",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d10 6s2 6p4",
+        "source": "nist-asd"
       }
     },
     {
@@ -7070,6 +7407,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Xe] 4f14 5d10 6s2 6p6",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d10 6s2 6p5",
         "source": "nist-asd"
       }
     },
@@ -7138,6 +7479,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Rn] 7s1",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Xe] 4f14 5d10 6s2 6p6",
         "source": "nist-asd"
       }
     },
@@ -7209,6 +7554,10 @@
       "groundStateConfiguration": {
         "value": "[Rn] 7s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 7s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -7276,6 +7625,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Rn] 6d1 7s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 7s2",
         "source": "nist-asd"
       }
     },
@@ -7353,6 +7706,10 @@
       "groundStateConfiguration": {
         "value": "[Rn] 6d2 7s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 6d1 7s2",
+        "source": "nist-asd"
       }
     },
     {
@@ -7427,6 +7784,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Rn] 5f2 6d1 7s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f2 7s2",
         "source": "nist-asd"
       }
     },
@@ -7508,6 +7869,10 @@
       "groundStateConfiguration": {
         "value": "[Rn] 5f3 6d1 7s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f3 7s2",
+        "source": "nist-asd"
       }
     },
     {
@@ -7577,6 +7942,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Rn] 5f4 6d1 7s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f4 6d1 7s1",
         "source": "nist-asd"
       }
     },
@@ -7648,6 +8017,10 @@
       "groundStateConfiguration": {
         "value": "[Rn] 5f6 7s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f6 7s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -7718,6 +8091,10 @@
       "groundStateConfiguration": {
         "value": "[Rn] 5f7 7s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f7 7s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -7785,6 +8162,10 @@
       "groundStateConfiguration": {
         "value": "[Rn] 5f7 6d1 7s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f7 7s2",
+        "source": "nist-asd"
       }
     },
     {
@@ -7850,6 +8231,10 @@
       "groundStateConfiguration": {
         "value": "[Rn] 5f9 7s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f9 7s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -7910,6 +8295,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Rn] 5f10 7s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f10 7s1",
         "source": "nist-asd"
       }
     },
@@ -7972,6 +8361,10 @@
       "groundStateConfiguration": {
         "value": "[Rn] 5f11 7s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f11 7s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -8029,6 +8422,10 @@
       },
       "groundStateConfiguration": {
         "value": "[Rn] 5f12 7s2",
+        "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f12 7s1",
         "source": "nist-asd"
       }
     },
@@ -8091,6 +8488,12 @@
         "source": "nist-asd",
         "predicted": true,
         "note": "Configuração teórica: não há espectroscopia que a confirme."
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f13 7s1",
+        "source": "nist-asd",
+        "predicted": true,
+        "note": "Configuração teórica: não há espectroscopia que a confirme."
       }
     },
     {
@@ -8150,6 +8553,10 @@
       "groundStateConfiguration": {
         "value": "[Rn] 5f14 7s2",
         "source": "nist-asd"
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f14 7s1",
+        "source": "nist-asd"
       }
     },
     {
@@ -8206,6 +8613,12 @@
         "source": "nist-asd",
         "predicted": true,
         "note": "Configuração teórica: não há espectroscopia que a confirme."
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f14 7s2",
+        "source": "nist-asd",
+        "predicted": true,
+        "note": "Configuração teórica: não há espectroscopia que a confirme."
       }
     },
     {
@@ -8255,6 +8668,12 @@
       },
       "groundStateConfiguration": {
         "value": "[Rn] 5f14 6d2 7s2",
+        "source": "nist-asd",
+        "predicted": true,
+        "note": "Configuração teórica: não há espectroscopia que a confirme."
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f14 6d1 7s2",
         "source": "nist-asd",
         "predicted": true,
         "note": "Configuração teórica: não há espectroscopia que a confirme."
@@ -8309,6 +8728,12 @@
       },
       "groundStateConfiguration": {
         "value": "[Rn] 5f14 6d3 7s2",
+        "source": "nist-asd",
+        "predicted": true,
+        "note": "Configuração teórica: não há espectroscopia que a confirme."
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f14 6d2 7s2",
         "source": "nist-asd",
         "predicted": true,
         "note": "Configuração teórica: não há espectroscopia que a confirme."
@@ -8368,6 +8793,12 @@
         "source": "nist-asd",
         "predicted": true,
         "note": "Configuração teórica: não há espectroscopia que a confirme."
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f14 6d3 7s2",
+        "source": "nist-asd",
+        "predicted": true,
+        "note": "Configuração teórica: não há espectroscopia que a confirme."
       }
     },
     {
@@ -8420,6 +8851,12 @@
       },
       "groundStateConfiguration": {
         "value": "[Rn] 5f14 6d5 7s2",
+        "source": "nist-asd",
+        "predicted": true,
+        "note": "Configuração teórica: não há espectroscopia que a confirme."
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f14 6d4 7s2",
         "source": "nist-asd",
         "predicted": true,
         "note": "Configuração teórica: não há espectroscopia que a confirme."
@@ -8481,6 +8918,12 @@
         "source": "nist-asd",
         "predicted": true,
         "note": "Configuração teórica: não há espectroscopia que a confirme."
+      },
+      "cationGroundStateConfiguration": {
+        "value": "[Rn] 5f14 6d5 7s2",
+        "source": "nist-asd",
+        "predicted": true,
+        "note": "Configuração teórica: não há espectroscopia que a confirme."
       }
     },
     {
@@ -8539,7 +8982,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 110,
@@ -8593,7 +9037,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 111,
@@ -8646,7 +9091,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 112,
@@ -8697,7 +9143,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 113,
@@ -8741,7 +9188,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 114,
@@ -8794,7 +9242,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 115,
@@ -8844,7 +9293,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 116,
@@ -8896,7 +9346,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 117,
@@ -8948,7 +9399,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     },
     {
       "Z": 118,
@@ -9003,7 +9455,8 @@
         "source": "pubchem-periodic-table",
         "predicted": true,
         "note": "Configuração teórica (prevista ou calculada), não medida. Fonte original não identificada nos registros do PubChem."
-      }
+      },
+      "cationGroundStateConfiguration": null
     }
   ]
 }

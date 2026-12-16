@@ -81,6 +81,9 @@ export const StandardAtomicWeightSchema = z.object({
   conventionalUncertainty: z.number().nonnegative().nullable().optional(),
 });
 
+/** Formato normalizado da configuração eletrônica (ver groundStateConfiguration). */
+const CONFIGURATION = z.string().min(2).regex(/^(\[[A-Z][a-z]?\])?( ?\d+[spdfg]\d+)*$/);
+
 export const ElementSchema = z.object({
   Z: z.number().int().min(1).max(118),
   symbol: z.string().regex(/^[A-Z][a-z]{0,2}$/),
@@ -110,7 +113,9 @@ export const ElementSchema = z.object({
    * depois l). Ex.: "1s1", "[Ar] 3d5 4s1", "[Xe] 4f14 5d10 6s1".
    * `predicted: true` quando a configuração é teórica.
    */
-  groundStateConfiguration: sourced(z.string().min(2).regex(/^(\[[A-Z][a-z]?\])?( ?\d+[spdfg]\d+)*$/)).nullable(),
+  groundStateConfiguration: sourced(CONFIGURATION).nullable(),
+  /** Configuração do estado fundamental do cátion de carga +1 (mesmo formato). Usada pelos íons (D11). */
+  cationGroundStateConfiguration: sourced(CONFIGURATION).nullable(),
 });
 export type Element = z.infer<typeof ElementSchema>;
 

@@ -126,3 +126,21 @@ describe('dados embarcados da frente E', () => {
     expect(mostAbundantNuclide(200)).toBeNull();
   });
 });
+
+describe('cátions +1 com dado do NIST (D11)', () => {
+  it('Fe⁺ usa a configuração publicada; Fe²⁺ cai na regra', async () => {
+    const { electronConfiguration } = await import('../src/physics/configuration');
+    const fe = getElement(26)!;
+    const input = { Z: 26, neutralFromData: fe.groundStateConfiguration, cationFromData: fe.cationGroundStateConfiguration };
+    const plus1 = electronConfiguration({ ...input, electrons: 25 });
+    expect(plus1).toMatchObject({ kind: 'ok', configuration: { basis: 'data', abbreviated: expect.stringContaining('3d') } });
+    if (plus1.kind === 'ok') expect(plus1.configuration.sourceText).toBe('[Ar] 3d6 4s1');
+    const plus2 = electronConfiguration({ ...input, electrons: 24 });
+    expect(plus2).toMatchObject({ kind: 'ok', configuration: { basis: 'ion-rule' } });
+  });
+
+  it('cátion de Lr é marcado como teórico', () => {
+    expect(getElement(103)?.cationGroundStateConfiguration).toMatchObject({ value: '[Rn] 5f14 7s2', predicted: true });
+    expect(getElement(1)?.cationGroundStateConfiguration).toBeNull();
+  });
+});

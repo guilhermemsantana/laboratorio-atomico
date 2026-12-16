@@ -1,7 +1,8 @@
 /**
  * Adaptador: NIST Atomic Spectra Database (SRD 78), formulário de energias de
  * ionização, saída CSV. Daqui vem a configuração do estado fundamental dos
- * átomos neutros (coluna "Ground Shells"), H até Ds (Z = 1–110).
+ * átomos neutros (coluna "Ground Shells", Z = 1–108) e dos cátions de carga +1
+ * (Z = 2–108), para os íons usarem dado real em vez da regra (decisão D11).
  *
  * Formato da saída (dez/2026): cada célula vem como ="valor" (truque do NIST
  * para o Excel não converter texto); a configuração usa ponto entre subníveis
@@ -74,12 +75,13 @@ export function normalizeNistConfiguration(raw: string): string | null {
   return out.join(' ');
 }
 
-/** Z → configuração normalizada do átomo neutro. */
-export function parseNistGroundConfigurations(csv: string): Map<number, string> {
+/** Z → configuração normalizada do átomo neutro (charge = 0) ou do íon de carga +charge. */
+export function parseNistGroundConfigurations(csv: string, charge = 0): Map<number, string> {
   const out = new Map<number, string>();
+  const wanted = charge === 0 ? '0' : `+${charge}`;
   for (const r of parseCsv(csv)) {
     const Z = Number(unwrap(r['At. num']));
-    if (!Number.isInteger(Z) || unwrap(r['Ion Charge']) !== '0') continue;
+    if (!Number.isInteger(Z) || unwrap(r['Ion Charge']) !== wanted) continue;
     const config = normalizeNistConfiguration(unwrap(r['Ground Shells (a)']));
     if (config) out.set(Z, config);
   }

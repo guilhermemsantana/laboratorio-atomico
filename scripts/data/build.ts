@@ -50,6 +50,7 @@ function main() {
   const ciaaw = ciaawFull && ciaawAbridged ? parseCiaaw(ciaawFull, ciaawAbridged) : null;
   const nistRaw = maybeRead(join(RAW_DIR, NIST_ASD_RAW_FILE));
   const nistConfigs = nistRaw ? parseNistGroundConfigurations(nistRaw) : null;
+  const nistCations = nistRaw ? parseNistGroundConfigurations(nistRaw, 1) : null;
 
   const elements: Element[] = names.elements.map(({ Z, symbol, name }) => {
     const el: Element = {
@@ -70,6 +71,7 @@ function main() {
       densityGPerCm3: null,
       yearDiscovered: null,
       groundStateConfiguration: null,
+      cationGroundStateConfiguration: null,
       ...(pubchem?.get(Z) ?? {}),
     };
 
@@ -91,6 +93,14 @@ function main() {
       el.groundStateConfiguration = THEORETICAL_CONFIGURATION_Z(Z)
         ? { value: nist, source: NIST_ASD_SOURCE_ID, predicted: true, note: 'Configuração teórica: não há espectroscopia que a confirme.' }
         : { value: nist, source: NIST_ASD_SOURCE_ID };
+    }
+
+    // Cátion +1: só NIST (D11). Mesma regra de "teórica" do átomo neutro.
+    const cation = nistCations?.get(Z);
+    if (cation) {
+      el.cationGroundStateConfiguration = THEORETICAL_CONFIGURATION_Z(Z)
+        ? { value: cation, source: NIST_ASD_SOURCE_ID, predicted: true, note: 'Configuração teórica: não há espectroscopia que a confirme.' }
+        : { value: cation, source: NIST_ASD_SOURCE_ID };
     }
 
     // Atribuição campo a campo dos valores do PubChem à fonte original (D9).
