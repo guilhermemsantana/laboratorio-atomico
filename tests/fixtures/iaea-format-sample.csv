@@ -1,0 +1,4 @@
+z,n,symbol,radius,unc_r,abundance,unc_a,energy_shift,energy,unc_e,ripl_shift,jp,half_life,operator_hl,unc_hl,unit_hl,half_life_sec,unc_hls,decay_1,decay_1_%,unc_1,decay_2,decay_2_%,unc_2,decay_3,decay_3_%,unc_3,isospin,magnetic_dipole,unc_md,electric_quadrupole,unc_eq,qbm,unc_qb,qbm_n,unc_qbmn,qa,unc_qa,qec,unc_qec,sn,unc_sn,sp,unc_sp,binding,unc_ba,atomic_mass,unc_am,massexcess,unc_me,me_systematics,ensdf_publication_cut-off,ensdf_authors,Extraction_date
+1,0,H,,,99.9855,,,,,,,STABLE,,,,STABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,1007825.031898,,,,,,,
+1,2,H,,,,,,,,,,12.32,,,Y,388789632,,B-,100,,,,,,,,,,,,,,,,,,,,,,,,,2827.2654,,3016049.28132,,,,,,,
+19,21,K,,,0.0117,,,,,,,1.248E+9,,,Y,3.938E+16,,B-,89.28,,EC,10.72,,,,,,,,,,,,,,,,,,,,,,8538.0258,,39963998.166,,,,,,,
