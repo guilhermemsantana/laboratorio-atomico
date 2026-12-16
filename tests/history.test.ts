@@ -34,7 +34,8 @@ describe('histórico (desfazer/refazer)', () => {
     h = applyAction(h, add('proton'), at);
     h = applyAction(h, add('neutron'), at);
     expect(currentScene(h).atoms[0]).toMatchObject({ protons: 2, neutrons: 1 });
-    expect(h.entries[0]!.phrase).toBe('Adicionar um próton transformou Hidrogênio-1 em Íon hélio He⁺.');
+    expect(h.entries[0]!.phrase).toBe('Adicionar um próton transformou hidrogênio em hélio. A carga passou a +1.');
+    expect(h.entries[0]).toMatchObject({ before: 'Hidrogênio-1', after: 'Íon hélio He⁺' });
     h = undo(undo(h));
     expect(currentScene(h)).toEqual(createInitialScene());
     h = redo(h);
