@@ -136,10 +136,9 @@ kbd {
 .fps-meter { position: absolute !important; top: auto !important; left: auto !important; right: 96px; top: 16px !important; }
 
 /* Esferas de probabilidade */
-.swatch-shell { border: 1.5px solid #d8f1ff; background: transparent; }
+.swatch-shell { border: 1.5px solid #a8ddff; background: transparent; }
 .shell-label {
   transform: translate(6px, -100%);
   font-size: 11px; color: #9fd9ff; white-space: nowrap; pointer-events: none;
   text-shadow: 0 0 4px #04060c, 0 0 8px #04060c;
 }
-.shell-label-main { color: #e6f6ff; font-weight: 600; }
