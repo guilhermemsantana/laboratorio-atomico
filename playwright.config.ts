@@ -17,7 +17,8 @@ export default defineConfig({
   retries: 0,
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
-  timeout: 30_000,
+  // A cena 3D roda em WebGL por software no CI (sem GPU); o WebKit fica bem mais lento.
+  timeout: process.env.CI ? 60_000 : 30_000,
   expect: { timeout: 10_000 },
   use: {
     baseURL: `http://localhost:${PORT}`,

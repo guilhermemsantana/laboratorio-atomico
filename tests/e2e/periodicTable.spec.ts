@@ -37,6 +37,23 @@ test.describe('trocar de elemento pela tabela periódica', () => {
     await expect(title(app)).toHaveText('Ouro-197');
   });
 
+  test('depois de escolher com Enter, o foco sai da tabela e os atalhos voltam a funcionar', async ({ app }) => {
+    const dialog = app.getByRole('dialog', { name: 'Tabela periódica' });
+    await app.keyboard.press('t');
+    await expect(dialog).toBeVisible();
+    await app.getByRole('searchbox', { name: /Buscar elemento/ }).fill('Li');
+    await app.keyboard.press('Enter');
+    await expect(dialog).toBeHidden();
+    await expect(title(app)).toHaveText('Lítio-7');
+
+    // Se o foco ficar no campo de busca escondido, o app ignora as teclas de atalho.
+    const focusInsideDialog = await app.evaluate(() => Boolean(document.activeElement?.closest('dialog')));
+    expect(focusInsideDialog, 'o foco ficou dentro da tabela fechada').toBe(false);
+
+    await app.keyboard.press('p');
+    await expect(title(app)).toHaveText('Íon berílio Be⁺');
+  });
+
   test('busca sem resultado avisa e não muda o átomo', async ({ app }) => {
     await app.keyboard.press('t');
     const dialog = app.getByRole('dialog', { name: 'Tabela periódica' });
