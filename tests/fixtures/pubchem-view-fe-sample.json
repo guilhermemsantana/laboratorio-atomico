@@ -1,0 +1,312 @@
+{
+ "Record": {
+  "RecordType": "AtomicNumber",
+  "RecordNumber": 26,
+  "Section": [
+   {
+    "TOCHeading": "Properties",
+    "Description": "Characteristics of this element, such as atomic number, atomic mass, density, melting point, boiling point and so on.",
+    "Section": [
+     {
+      "TOCHeading": "Electron Configuration",
+      "Description": "The electron configuration refers a distribution of the electrons of an atom or a molecular entity over a set of one-electron wavefunctions (called orbitals), according to the Pauli principle. From one configuration several states with different multiplicities may result.",
+      "URL": "https://chem.libretexts.org/Courses/Sacramento_City_College/SCC%3A_Chem_420_-_Organic_Chemistry_I/Text/01%3A_Introduction_and_Review/1.04%3A_Electron_Configurations",
+      "Information": [
+       {
+        "ReferenceNumber": 6,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "1s2 2s2 2p6 3s2 3p6 4s2 3d6",
+           "Markup": [
+            {
+             "Start": 2,
+             "Length": 1,
+             "Type": "Superscript"
+            },
+            {
+             "Start": 6,
+             "Length": 1,
+             "Type": "Superscript"
+            },
+            {
+             "Start": 10,
+             "Length": 1,
+             "Type": "Superscript"
+            },
+            {
+             "Start": 14,
+             "Length": 1,
+             "Type": "Superscript"
+            },
+            {
+             "Start": 18,
+             "Length": 1,
+             "Type": "Superscript"
+            },
+            {
+             "Start": 22,
+             "Length": 1,
+             "Type": "Superscript"
+            },
+            {
+             "Start": 26,
+             "Length": 1,
+             "Type": "Superscript"
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "ReferenceNumber": 8,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "[Ar]3d6 4s2",
+           "Markup": [
+            {
+             "Start": 6,
+             "Length": 1,
+             "Type": "Superscript"
+            },
+            {
+             "Start": 10,
+             "Length": 1,
+             "Type": "Superscript"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "TOCHeading": "Oxidation States",
+      "Description": "The oxidation state(s) that this element commonly has in a compound.  The oxidation state of an atom is defined as the hypothetical charge that would be held by that atom if all of its bonds to other atoms were completely ionic in nature. For example, the oxidation state of carbon in CO2 would be +4 since the hypothetical charge held by the carbon atom if both of the carbon-oxygen double bonds were completely ionic would be equal to +4 (each oxygen atom would hold a charge of -2 since oxygen is more electronegative than carbon).",
+      "URL": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_-_The_Central_Science_(Brown_et_al.)/20%3A_Electrochemistry/20.01%3A_Oxidation_States_and_Redox_Reactions",
+      "Information": [
+       {
+        "ReferenceNumber": 5,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "+3, +2"
+          }
+         ]
+        }
+       },
+       {
+        "ReferenceNumber": 6,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "-4, -2, -1, +1, +2, +3, +4, +5, +6, +7"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "TOCHeading": "Electronegativity",
+      "Description": "Electronegativity is a measure of the tendency of an atom to attract a bonding pair of electrons.",
+      "URL": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Physical_Properties_of_Matter/Atomic_and_Molecular_Properties/Electronegativity",
+      "Information": [
+       {
+        "ReferenceNumber": 6,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "1.83"
+          }
+         ]
+        }
+       },
+       {
+        "ReferenceNumber": 9,
+        "Name": "Pauling Scale Electronegativity",
+        "Reference": [
+         "A.L. Allred, J. Inorg. Nucl. Chem., 1961, 17(3-4), 215-221. DOI:10.1016/0022-1902(61)80142-5"
+        ],
+        "ExtendedReference": [
+         {
+          "Citation": "A.L. Allred, J. Inorg. Nucl. Chem., 1961, 17(3-4), 215-221. DOI:10.1016/0022-1902(61)80142-5"
+         }
+        ],
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "1.83 (Pauling Scale)"
+          }
+         ]
+        }
+       },
+       {
+        "ReferenceNumber": 9,
+        "Name": "Allen Scale Electronegativity",
+        "Reference": [
+         "L.C. Allen, J. Am. Chem. Soc., 1989, 111, 9003. DOI:10.1021/ja00207a003",
+         "J.B. Mann, T.L. Meek and L.C. Allen, J. Am. Chem. Soc., 2000, 122, 2780. DOI:10.1021/ja992866e",
+         "J.B. Mann, T.L. Meek, E.T. Knight, J.F. Capitani and L.C Allen, J. Am. Chem. Soc., 2000, 122, 5132. DOI:10.1021/ja9928677"
+        ],
+        "ExtendedReference": [
+         {
+          "Citation": "L.C. Allen, J. Am. Chem. Soc., 1989, 111, 9003. DOI:10.1021/ja00207a003"
+         },
+         {
+          "Citation": "J.B. Mann, T.L. Meek and L.C. Allen, J. Am. Chem. Soc., 2000, 122, 2780. DOI:10.1021/ja992866e"
+         },
+         {
+          "Citation": "J.B. Mann, T.L. Meek, E.T. Knight, J.F. Capitani and L.C Allen, J. Am. Chem. Soc., 2000, 122, 5132. DOI:10.1021/ja9928677"
+         }
+        ],
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "1.8 (Allen Scale)"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "TOCHeading": "Electron Affinity",
+      "Description": "Electron affinity refers to the energy released when an additional electron is attached to a neutral atom to form a singly charged negative ion.  Alternatively, it can also be defined as the energy required to detach an electron from the singly charged negative ion.",
+      "URL": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Physical_Properties_of_Matter/Atomic_and_Molecular_Properties/Electron_Affinity",
+      "Information": [
+       {
+        "ReferenceNumber": 6,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "14.785 kJ/mol (0.153 eV)"
+          }
+         ]
+        }
+       },
+       {
+        "ReferenceNumber": 9,
+        "Reference": [
+         "R.T Myers, J. Chem. Edu., 1990, 67(4), 307. DOI:10.1021/ed067p307"
+        ],
+        "ExtendedReference": [
+         {
+          "Citation": "R.T Myers, J. Chem. Edu., 1990, 67(4), 307. DOI:10.1021/ed067p307"
+         }
+        ],
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "0.163 eV"
+          }
+         ]
+        }
+       },
+       {
+        "ReferenceNumber": 9,
+        "Reference": [
+         "R.J. Zollweg, J. Chem. Phys., 1969, 50, 4251. DOI:10.1063/1.1670890"
+        ],
+        "ExtendedReference": [
+         {
+          "Citation": "R.J. Zollweg, J. Chem. Phys., 1969, 50, 4251. DOI:10.1063/1.1670890"
+         }
+        ],
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "0.46 eV"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "TOCHeading": "Physical Description",
+      "Description": "The appearance or features of this element, including color, odor, state, taste and more in general.",
+      "Information": [
+       {
+        "ReferenceNumber": 5,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "Solid"
+          }
+         ]
+        }
+       },
+       {
+        "ReferenceNumber": 6,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "Silvery-gray metal. Develops flaky, reddish-brown rust when exposed to moist air."
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "TOCHeading": "Melting Point",
+      "Description": "This section provides the melting point and/or freezing point. The melting point is the temperature at which a substance changes state from solid to liquid at atmospheric pressure. When considered as the temperature of the reverse change (from liquid to solid), it is referred to as the freezing point.",
+      "URL": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/06%3A_Miscellaneous_Techniques/6.01%3A_Melting_Point",
+      "Information": [
+       {
+        "ReferenceNumber": 5,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "1811 K (1538°C or 2800°F)"
+          }
+         ]
+        }
+       },
+       {
+        "ReferenceNumber": 6,
+        "Value": {
+         "StringWithMarkup": [
+          {
+           "String": "1811 K (1537.85 °C, 2800.13 °F)"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "Reference": [
+   {
+    "ReferenceNumber": 5,
+    "SourceName": "Jefferson Lab, U.S. Department of Energy",
+    "SourceID": "jlab26",
+    "URL": "https://education.jlab.org/itselemental/ele026.html"
+   },
+   {
+    "ReferenceNumber": 6,
+    "SourceName": "Los Alamos National Laboratory, U.S. Department of Energy",
+    "SourceID": "lanl26",
+    "URL": "https://www.lanl.gov/science-engineering/periodic-table/element/iron"
+   },
+   {
+    "ReferenceNumber": 8,
+    "SourceName": "NIST Physical Measurement Laboratory",
+    "SourceID": "e26",
+    "URL": "https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?element=26"
+   },
+   {
+    "ReferenceNumber": 9,
+    "SourceName": "PubChem Elements",
+    "SourceID": "ec_26",
+    "URL": null
+   }
+  ]
+ }
+}

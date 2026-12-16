@@ -25,9 +25,11 @@ export const SourceSchema = z.object({
    * Como o dado entrou no projeto:
    *  - "pipeline": baixado e convertido automaticamente por scripts/data;
    *  - "manual-transcription": transcrito à mão de publicação da fonte (semente
-   *    usada até o pipeline rodar com acesso à rede; ver docs/DATA.md).
+   *    usada até o pipeline rodar com acesso à rede; ver docs/DATA.md);
+   *  - "derived": calculado por regra documentada a partir de outro dado (ex.:
+   *    grupo, período e bloco a partir de Z e do formato da tabela da IUPAC).
    */
-  provenance: z.enum(['pipeline', 'manual-transcription']),
+  provenance: z.enum(['pipeline', 'manual-transcription', 'derived']),
   notice: z.string().optional(),
 });
 export type Source = z.infer<typeof SourceSchema>;
@@ -40,20 +42,43 @@ export const DatasetHeaderSchema = z.object({
 });
 export type DatasetHeader = z.infer<typeof DatasetHeaderSchema>;
 
-/** Valor com fonte. `source` é o `id` de uma fonte do cabeçalho do mesmo arquivo. */
+/**
+ * Valor com fonte. `source` é o `id` de uma fonte do cabeçalho do mesmo arquivo.
+ * `predicted: true` marca valor teórico (previsto ou calculado), não medido: a
+ * interface mostra o selo "previsto".
+ */
 export const sourced = <T extends z.ZodType>(value: T) =>
-  z.object({ value, source: z.string().min(1), note: z.string().optional() });
-export type Sourced<T> = { value: T; source: string; note?: string };
+  z.object({ value, source: z.string().min(1), note: z.string().optional(), predicted: z.boolean().optional() });
+export type Sourced<T> = { value: T; source: string; note?: string; predicted?: boolean };
 
 // ─── Elementos ───────────────────────────────────────────────────────────────
 
+/** Categorias químicas (slugs estáveis; a tradução para exibição fica na interface). */
+export const ElementCategorySchema = z.enum([
+  'alkali-metal',
+  'alkaline-earth-metal',
+  'transition-metal',
+  'post-transition-metal',
+  'metalloid',
+  'nonmetal',
+  'halogen',
+  'noble-gas',
+  'lanthanide',
+  'actinide',
+]);
+export type ElementCategory = z.infer<typeof ElementCategorySchema>;
+
 export const StandardAtomicWeightSchema = z.object({
-  /** Valor "convencional" ou abreviado para uso geral (ex.: 1,008 para H). */
+  /** Valor abreviado do CIAAW para uso geral (ex.: 1,0080 para H). */
   conventional: z.number().positive(),
   /** Intervalo [mín, máx] quando o CIAAW publica a massa como intervalo. */
   interval: z.tuple([z.number().positive(), z.number().positive()]).nullable(),
-  /** Incerteza do valor quando não é intervalo. */
+  /** Incerteza padrão do valor completo, quando não é intervalo. */
   uncertainty: z.number().nonnegative().nullable(),
+  /** Valor completo com mais algarismos, quando não é intervalo (ex.: 4,002602 para He). */
+  value: z.number().positive().nullable().optional(),
+  /** Incerteza do valor abreviado (ex.: ± 0,0002 para H). */
+  conventionalUncertainty: z.number().nonnegative().nullable().optional(),
 });
 
 export const ElementSchema = z.object({
@@ -63,11 +88,11 @@ export const ElementSchema = z.object({
   name: sourced(z.string().min(1)),
   /** Massa atômica padrão em u. `null` para elementos sem composição isotópica natural definida. */
   standardAtomicWeight: sourced(StandardAtomicWeightSchema).nullable(),
-  // Campos abaixo são preenchidos pela frente E (Fase 2/4). Ficam `null` até lá.
+  /** Grupo IUPAC 1–18. `null` para La–Yb e Ac–No, que a IUPAC mostra em série separada. */
   group: sourced(z.number().int().min(1).max(18)).nullable(),
   period: sourced(z.number().int().min(1).max(7)).nullable(),
   block: sourced(z.enum(['s', 'p', 'd', 'f'])).nullable(),
-  category: sourced(z.string()).nullable(),
+  category: sourced(ElementCategorySchema).nullable(),
   electronegativityPauling: sourced(z.number()).nullable(),
   atomicRadiusPm: sourced(z.number().positive()).nullable(),
   ionizationEnergiesEv: sourced(z.array(z.number().positive())).nullable(),
@@ -78,7 +103,14 @@ export const ElementSchema = z.object({
   boilingPointK: sourced(z.number().positive()).nullable(),
   densityGPerCm3: sourced(z.number().positive()).nullable(),
   yearDiscovered: sourced(z.union([z.number().int(), z.literal('antiquity')])).nullable(),
-  groundStateConfiguration: sourced(z.string()).nullable(),
+  /**
+   * Configuração do estado fundamental do átomo neutro. Formato normalizado:
+   * cerne de gás nobre entre colchetes (opcional) e subníveis separados por
+   * espaço, sempre com a contagem explícita, na ordem da fonte (NIST: por n,
+   * depois l). Ex.: "1s1", "[Ar] 3d5 4s1", "[Xe] 4f14 5d10 6s1".
+   * `predicted: true` quando a configuração é teórica.
+   */
+  groundStateConfiguration: sourced(z.string().min(2).regex(/^(\[[A-Z][a-z]?\])?( ?\d+[spdfg]\d+)*$/)).nullable(),
 });
 export type Element = z.infer<typeof ElementSchema>;
 

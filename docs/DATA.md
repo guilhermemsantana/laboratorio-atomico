@@ -8,15 +8,17 @@
 - **“Não observado” só com cobertura completa.** `nuclides.json` tem `completeCoverageZ`: só para esses Z um isótopo
   ausente é “nunca observado”; para os demais é “dado indisponível”.
 - **Unidades no nome do campo** (`atomicMassU`, `halfLifeSeconds`, `meltingPointK`).
+- **Previsto é marcado.** Valor teórico (previsto ou calculado) leva `predicted: true` no `Sourced`, e a interface mostra
+  o selo "previsto".
 
 O contrato (esquemas Zod) está em [`src/data/schema.ts`](../src/data/schema.ts). Mudou o formato? Incremente
 `schemaVersion` e documente aqui.
 
 ## Arquivos
 
-| Arquivo | Conteúdo hoje (Fase 1) | Quem completa |
+| Arquivo | Conteúdo hoje (Fase 2) | Quem completa |
 |---|---|---|
-| `src/data/elements.json` | 118 elementos com símbolo e nome em pt-BR; propriedades do PubChem (baixadas em 16/12/2026); massa atômica padrão só do H | Frente E (Fase 2/4) |
+| `src/data/elements.json` | 118 elementos: nome em pt-BR; massa atômica padrão do CIAAW (84 elementos têm; os outros não têm massa padrão); grupo, período e bloco; configuração do NIST (Z = 1–108) ou do PubChem (109–118, prevista); propriedades do PubChem atribuídas à fonte original | Frente E (energias de ionização sucessivas e linhas espectrais na Fase 5) |
 | `src/data/nuclides.json` | 3386 nuclídeos, Z = 0 a 118 (IAEA LiveChart, baixado em 16/12/2026) | — |
 | `src/data/constants.json` | Raio de Bohr, raio do próton, constante de Rydberg (CODATA 2022) | — |
 
@@ -62,14 +64,48 @@ Em 16/12/2026 o pipeline rodou pela primeira vez com acesso às fontes, e a seme
 | `iaea.ts` | IAEA LiveChart, API `relnsd` (estados fundamentais) | massas, abundâncias, meias-vidas, modos e frações de decaimento, energia de ligação por núcleon | Executado contra a API ao vivo em 16/12/2026. Limites de meia-vida (`operator_hl` GT, GE, LT) não viram valor exato; estáveis com beta duplo só previsto ficam sem modos; radioativo sem modo listado fica com modos indisponíveis |
 | `pubchem.ts` | PubChem Periodic Table | categoria, eletronegatividade, raio, 1ª ionização, afinidade, estados de oxidação, estado físico, fusão/ebulição, densidade, ano da descoberta, configuração | Executado ao vivo em 16/12/2026. Estado físico "Expected to be…" vira dado indisponível; configurações "(predicted)"/"(calculated)" ganham nota de valor teórico. Atribuição campo a campo à fonte original fica para a frente E (decisão D9) |
 
-Pendências para a frente E: massas atômicas padrão dos 118 elementos (CIAAW), grupo/período/bloco, energias de
-ionização sucessivas e linhas espectrais (NIST, decisão D10), partículas (PDG).
+| `ciaaw.ts` | CIAAW, tabelas completa e abreviada das massas atômicas padrão | intervalo ou valor com incerteza; valor abreviado ± incerteza | Tabela de 2024 (relatório de 2021 com as revisões de Gd, Lu e Zr). `conventional` é o valor abreviado. "—" vira `null` |
+| `nist-asd.ts` | NIST ASD, formulário de energias de ionização (CSV) | configuração do estado fundamental dos neutros, Z = 1–108 | Contagem explícita ("4s" vira "4s1"). Md (101) e Lr em diante ficam com `predicted: true`: não há espectroscopia que confirme a configuração (classificação nossa, revisável) |
+| `periodic-layout.ts` | Regra a partir de Z, no formato da tabela da IUPAC de 4/5/2022 | grupo, período, bloco | `provenance: "derived"`. La–Lu e Ac–Lr sem grupo (a IUPAC os mostra em série separada); La–Yb e Ac–No no bloco f, Lu e Lr no d; He no bloco s |
+| `pubchem-attribution.ts` | PubChem PUG View, uma página por elemento | fonte original de cada valor do PubChem | Procura nas seções da PUG View um valor igual ao importado; prioridade NIST > Jefferson Lab > Los Alamos > PubChem Elements. Sem correspondência: fica "PubChem" com nota |
+
+### Formato da configuração eletrônica
+
+Cerne de gás nobre entre colchetes (opcional) e subníveis separados por espaço, sempre com a contagem: `1s1`,
+`[Ar] 3d5 4s1`, `[Xe] 4f14 5d10 6s1`. A ordem é a da fonte (NIST: por n, depois l); quem consome deve tratar a lista
+sem depender da ordem.
+
+### Categoria
+
+`category` é um slug estável: `alkali-metal`, `alkaline-earth-metal`, `transition-metal`, `post-transition-metal`,
+`metalloid`, `nonmetal`, `halogen`, `noble-gas`, `lanthanide`, `actinide`. Vem do campo GroupBlock do PubChem; a
+tradução para exibição fica na interface.
+
+### Isótopo mais comum
+
+`mostAbundantNuclide(Z)` em `src/data/index.ts` aplica a decisão D7: maior abundância natural; sem ela, maior meia-vida
+conhecida (limites não contam); sem nada, `null` ("dado indisponível").
+
+### Checagem cruzada
+
+O `data:validate` confere que a média das massas isotópicas da IAEA, ponderada pelas abundâncias, cai dentro do valor
+abreviado do CIAAW ± sua incerteza. Usamos o abreviado porque as abundâncias da IAEA são anteriores às revisões de
+2024 do CIAAW: com o intervalo completo, Gd, Lu e Ta ficariam de fora por pouco.
+
+### Mudanças de formato (dataVersion 2026.12-2)
+
+`schemaVersion` continua 1: só entraram campos opcionais (`predicted`, `value` e `conventionalUncertainty` na massa
+padrão) e `category` passou de texto livre para a lista acima. Nada no app dependia do texto antigo.
+
+Pendências: energias de ionização sucessivas e linhas espectrais (NIST, decisão D10, Fase 5) e partículas (PDG).
 
 ## Licenças e créditos
 
 | Fonte | Licença / termos | Crédito exigido |
 |---|---|---|
 | CIAAW/IUPAC | Uso educativo livre com referência; uso comercial requer contato | Referência completa, ©, nome e ano |
+| NIST ASD (SRD 78) | Copyright do governo dos EUA (15 U.S.C. §290e); subconjunto para uso pessoal e educativo (D10) | Aviso de copyright do NIST (campo `notice` da fonte) e citação |
+| Jefferson Lab, Los Alamos, NIST PML, PubChem Elements (via PubChem) | Termos de cada instituição, registrados na fonte | Nome da instituição e link |
 | IAEA LiveChart (NUBASE2020, AME2020, ENSDF) | Uso livre com crédito, sem sugerir endosso | Crédito à IAEA e citações |
 | NUBASE2020 / AME2020 (artigos) | CC BY 3.0 | Citação |
 | CODATA 2022 (NIST) | Valores recomendados publicados | Citação |

@@ -8,10 +8,14 @@
  * Sem raw/, o resultado é só a semente: funciona offline e no CI.
  */
 import { join } from 'node:path';
-import type { ConstantsFile, Element, ElementsFile, Nuclide, NuclidesFile, Source } from '../../src/data/schema';
+import type { ConstantsFile, Element, ElementsFile, Nuclide, NuclidesFile, Source, Sourced } from '../../src/data/schema';
 import { DATA_VERSION, OUT_DIR, RAW_DIR, SEED_DIR, maybeRead, readJson, writeJson } from './lib';
 import { IAEA_RAW_FILE, iaeaSource, parseIaeaGroundStates } from './sources/iaea';
-import { PUBCHEM_RAW_FILE, parsePubchem, pubchemSource } from './sources/pubchem';
+import { PUBCHEM_RAW_FILE, PUBCHEM_SOURCE_ID, parsePubchem, pubchemSource } from './sources/pubchem';
+import { CIAAW_ABRIDGED_RAW_FILE, CIAAW_RAW_FILE, CIAAW_SOURCE_ID, ciaawSource, ciaawTableYear, parseCiaaw } from './sources/ciaaw';
+import { NIST_ASD_RAW_FILE, NIST_ASD_SOURCE_ID, THEORETICAL_CONFIGURATION_Z, nistAsdSource, parseNistGroundConfigurations } from './sources/nist-asd';
+import { periodicLayout, layoutSource } from './sources/periodic-layout';
+import { FIELD_HEADINGS, PUBCHEM_VIEW_RAW_FILE, attribute, originalSource, parsePubchemView, type AttributedField } from './sources/pubchem-attribution';
 
 type Seed = {
   sources: Source[];
@@ -39,33 +43,85 @@ function main() {
   };
 
   // ── Elementos ──
-  const elementSources: Source[] = [seedSource('element-names-pt'), seedSource('ciaaw-2021')];
   const pubchemRaw = maybeRead(join(RAW_DIR, PUBCHEM_RAW_FILE));
   const pubchem = pubchemRaw ? parsePubchem(pubchemRaw) : null;
-  if (pubchem) elementSources.push(pubchemSource(accessed(PUBCHEM_RAW_FILE)));
+  const ciaawFull = maybeRead(join(RAW_DIR, CIAAW_RAW_FILE));
+  const ciaawAbridged = maybeRead(join(RAW_DIR, CIAAW_ABRIDGED_RAW_FILE));
+  const ciaaw = ciaawFull && ciaawAbridged ? parseCiaaw(ciaawFull, ciaawAbridged) : null;
+  const nistRaw = maybeRead(join(RAW_DIR, NIST_ASD_RAW_FILE));
+  const nistConfigs = nistRaw ? parseNistGroundConfigurations(nistRaw) : null;
 
-  const elements: Element[] = names.elements.map(({ Z, symbol, name }) => ({
-    Z,
-    symbol,
-    name: { value: name, source: 'element-names-pt' },
-    standardAtomicWeight: seed.elementOverrides[String(Z)]?.standardAtomicWeight ?? null,
-    group: null,
-    period: null,
-    block: null,
-    category: null,
-    electronegativityPauling: null,
-    atomicRadiusPm: null,
-    ionizationEnergiesEv: null,
-    electronAffinityEv: null,
-    oxidationStates: null,
-    standardState: null,
-    meltingPointK: null,
-    boilingPointK: null,
-    densityGPerCm3: null,
-    yearDiscovered: null,
-    groundStateConfiguration: null,
-    ...(pubchem?.get(Z) ?? {}),
-  }));
+  const elements: Element[] = names.elements.map(({ Z, symbol, name }) => {
+    const el: Element = {
+      Z,
+      symbol,
+      name: { value: name, source: 'element-names-pt' },
+      standardAtomicWeight: null,
+      ...periodicLayout(Z),
+      category: null,
+      electronegativityPauling: null,
+      atomicRadiusPm: null,
+      ionizationEnergiesEv: null,
+      electronAffinityEv: null,
+      oxidationStates: null,
+      standardState: null,
+      meltingPointK: null,
+      boilingPointK: null,
+      densityGPerCm3: null,
+      yearDiscovered: null,
+      groundStateConfiguration: null,
+      ...(pubchem?.get(Z) ?? {}),
+    };
+
+    // Massa atômica padrão: CIAAW baixado; sem ele, a semente (só H).
+    if (ciaaw) {
+      const w = ciaaw.get(Z);
+      el.standardAtomicWeight = w
+        ? {
+            value: w,
+            source: CIAAW_SOURCE_ID,
+            ...(w.interval ? { note: 'Publicada como intervalo: a composição isotópica varia na natureza. O valor abreviado serve para uso geral.' } : {}),
+          }
+        : null;
+    } else el.standardAtomicWeight = seed.elementOverrides[String(Z)]?.standardAtomicWeight ?? null;
+
+    // Configuração: NIST quando houver; senão fica a do PubChem (Z > 110, todas teóricas).
+    const nist = nistConfigs?.get(Z);
+    if (nist) {
+      el.groundStateConfiguration = THEORETICAL_CONFIGURATION_Z(Z)
+        ? { value: nist, source: NIST_ASD_SOURCE_ID, predicted: true, note: 'Configuração teórica: não há espectroscopia que a confirme.' }
+        : { value: nist, source: NIST_ASD_SOURCE_ID };
+    }
+
+    // Atribuição campo a campo dos valores do PubChem à fonte original (D9).
+    const viewRaw = maybeRead(join(RAW_DIR, PUBCHEM_VIEW_RAW_FILE(Z)));
+    if (viewRaw) {
+      const entries = parsePubchemView(viewRaw);
+      for (const field of Object.keys(FIELD_HEADINGS) as AttributedField[]) {
+        const v = el[field] as Sourced<unknown> | null;
+        if (!v || v.source !== PUBCHEM_SOURCE_ID) continue;
+        const original = attribute(entries, field, v.value);
+        if (original) v.source = original;
+        else v.note = [v.note, 'Fonte original não identificada nos registros do PubChem.'].filter(Boolean).join(' ');
+      }
+    }
+    return el;
+  });
+
+  // Cabeçalho: só as fontes realmente usadas.
+  const usedIds = new Set<string>();
+  for (const e of elements) for (const v of Object.values(e)) if (v && typeof v === 'object' && 'source' in v) usedIds.add((v as Sourced<unknown>).source);
+  const allElementSources: Source[] = [
+    ...seed.sources,
+    pubchemSource(accessed(PUBCHEM_RAW_FILE)),
+    ciaawSource(ciaawFull ? (ciaawTableYear(ciaawFull) ?? 'versão não identificada') : '', accessed(CIAAW_RAW_FILE)),
+    nistAsdSource(accessed(NIST_ASD_RAW_FILE)),
+    layoutSource(),
+    ...['nist-pml-via-pubchem', 'jlab-via-pubchem', 'lanl-via-pubchem', 'pubchem-elements'].map(
+      (id) => originalSource(id, accessed(PUBCHEM_VIEW_RAW_FILE(1)))!,
+    ),
+  ];
+  const elementSources = allElementSources.filter((s) => usedIds.has(s.id));
   const elementsFile: ElementsFile = { header: header(elementSources), elements };
   writeJson(join(OUT_DIR, 'elements.json'), elementsFile);
 
@@ -99,7 +155,9 @@ function main() {
 
   console.log(
     `Gerado: ${elements.length} elementos, ${nuclidesFile.nuclides.length} nuclídeos ` +
-      `(${iaeaRaw ? 'IAEA' : 'semente'}), ${pubchem ? 'propriedades do PubChem' : 'sem PubChem'}.`,
+      `(${iaeaRaw ? 'IAEA' : 'semente'}), ${pubchem ? 'propriedades do PubChem' : 'sem PubChem'}, ` +
+      `${ciaaw ? `${ciaaw.size} massas atômicas do CIAAW` : 'massa atômica só da semente'}, ` +
+      `${nistConfigs ? `${nistConfigs.size} configurações do NIST` : 'sem configurações do NIST'}.`,
   );
 }
 
