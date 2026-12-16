@@ -51,6 +51,10 @@ uma “origem” diferente para o navegador e os experimentos salvos (Fase 4) fi
 | Eixos x, y, z | botão ⊹ | `E` |
 | Contador de fps | botão ⏱ | `F` |
 | Fontes e limitações | botão ⓘ | `I` |
+| Adicionar próton / nêutron / elétron | botões + da barra de baixo | `P` / `N` / `M` |
+| Remover próton / nêutron / elétron | botões − da barra de baixo | `⇧P` / `⇧N` / `⇧M` |
+| Tabela periódica (busca por nome, símbolo ou número; `Enter` carrega o primeiro) | botão ▦ Tabela | `T` |
+| Desfazer / refazer intervenção | botões ↶ / ↷ | `⌘Z` / `⌘⇧Z` (ou `Ctrl`) |
 
 Passe o mouse sobre qualquer valor do cabeçalho para ver a fonte.
 
