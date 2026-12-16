@@ -28,6 +28,8 @@ export interface ViewState {
   autoRotate: boolean;
   /** Mostra as esferas que contêm 50 %, 90 % e 99 % da probabilidade (referência visual, não borda real). */
   showProbabilityShells: boolean;
+  /** Mostra os eixos x, y, z com origem no canto (átomo no octante positivo). */
+  showAxes: boolean;
   /** Comando pendente para a câmera; `id` muda a cada pedido para disparar a animação. */
   cameraCommand: (CameraCommand & { id: number }) | null;
   /** Último estado conhecido da câmera (atualizado pela camada 3D). */
@@ -37,6 +39,7 @@ export interface ViewState {
 interface ViewActions {
   setAutoRotate: (on: boolean) => void;
   setShowProbabilityShells: (on: boolean) => void;
+  setShowAxes: (on: boolean) => void;
   setPointCount: (n: number) => void;
   requestCamera: (cmd: CameraCommand) => void;
   reportCamera: (camera: CameraState) => void;
@@ -53,6 +56,7 @@ export function createViewState(): ViewState {
     pointCount: 100_000,
     autoRotate: false,
     showProbabilityShells: true,
+    showAxes: false,
     cameraCommand: null,
     camera: DEFAULT_CAMERA,
   };
@@ -64,6 +68,7 @@ export const useViewStore = create<ViewState & ViewActions>()((set) => ({
   ...createViewState(),
   setAutoRotate: (autoRotate) => set({ autoRotate }),
   setShowProbabilityShells: (showProbabilityShells) => set({ showProbabilityShells }),
+  setShowAxes: (showAxes) => set({ showAxes }),
   setPointCount: (pointCount) => set({ pointCount }),
   requestCamera: (cmd) => set({ cameraCommand: { ...cmd, id: ++commandId } }),
   reportCamera: (camera) => set({ camera }),

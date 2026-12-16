@@ -142,3 +142,15 @@ kbd {
   font-size: 11px; color: #9fd9ff; white-space: nowrap; pointer-events: none;
   text-shadow: 0 0 4px #04060c, 0 0 8px #04060c;
 }
+
+/* Eixos */
+.axis-label {
+  font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; pointer-events: none;
+  text-shadow: 0 0 4px #04060c, 0 0 8px #04060c;
+}
+.axis-tick-label {
+  font: 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; opacity: 0.75; pointer-events: none; white-space: nowrap;
+  text-shadow: 0 0 4px #04060c, 0 0 8px #04060c;
+}
+.axis-origin { color: #c9d4e8; }
+.axis-center { color: #c9d4e8; opacity: 0.6; transform: translate(8px, -50%); }

@@ -15,11 +15,12 @@ import { radiusEnclosingProbability } from '../physics/orbitalSampling';
 import { formatNumber } from '../physics/format';
 
 // Ênfase crescente de dentro para fora (pedido do usuário): 50 % mais clara, 90 % intermediária, 99 % mais marcada,
-// todas discretas para não competir com a nuvem.
+// todas discretas para não competir com a nuvem. Linhas quase brancas e desenhadas por cima da nuvem:
+// em azul, a de 50 % sumia dentro da parte mais densa (brilho aditivo).
 export const SHELL_PROBABILITIES = [
-  { p: 0.5, color: '#8fd4ff', opacity: 0.22, lineWidth: 1, surfaceOpacity: 0.008, dashed: true, labelOpacity: 0.55 },
-  { p: 0.9, color: '#a8ddff', opacity: 0.38, lineWidth: 1, surfaceOpacity: 0.012, dashed: true, labelOpacity: 0.75 },
-  { p: 0.99, color: '#c4e8ff', opacity: 0.55, lineWidth: 1.2, surfaceOpacity: 0.018, dashed: false, labelOpacity: 0.9 },
+  { p: 0.5, color: '#ffffff', opacity: 0.5, lineWidth: 1, surfaceOpacity: 0.008, dashed: true, labelOpacity: 0.55 },
+  { p: 0.9, color: '#eef8ff', opacity: 0.58, lineWidth: 1.1, surfaceOpacity: 0.012, dashed: true, labelOpacity: 0.75 },
+  { p: 0.99, color: '#dff2ff', opacity: 0.66, lineWidth: 1.3, surfaceOpacity: 0.018, dashed: false, labelOpacity: 0.9 },
 ] as const;
 
 const CIRCLE_SEGMENTS = 128;
@@ -51,6 +52,20 @@ export function ProbabilityShells({ n, l, Z }: { n: number; l: number; Z: number
             <meshBasicMaterial color={s.color} transparent opacity={s.surfaceOpacity} depthWrite={false} side={THREE.DoubleSide} />
           </mesh>
           <Billboard>
+            {/* Halo escuro por baixo: dá contraste à linha dentro da parte mais brilhante da nuvem. */}
+            <Line
+              points={unitCircle.map(([x, y, z]) => [x * s.radius, y * s.radius, z] as [number, number, number])}
+              color="#04060c"
+              transparent
+              opacity={0.4}
+              lineWidth={s.lineWidth + 2}
+              dashed={s.dashed}
+              dashSize={s.radius * 0.06}
+              gapSize={s.radius * 0.05}
+              depthWrite={false}
+              depthTest={false}
+              renderOrder={9}
+            />
             <Line
               points={unitCircle.map(([x, y, z]) => [x * s.radius, y * s.radius, z] as [number, number, number])}
               color={s.color}
@@ -61,6 +76,8 @@ export function ProbabilityShells({ n, l, Z }: { n: number; l: number; Z: number
               dashSize={s.radius * 0.06}
               gapSize={s.radius * 0.05}
               depthWrite={false}
+              depthTest={false}
+              renderOrder={10}
             />
             {labelsReady && (
               <Html
