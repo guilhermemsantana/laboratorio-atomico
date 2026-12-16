@@ -2,7 +2,7 @@
   "header": {
     "schemaVersion": 1,
     "dataVersion": "2026.12-2",
-    "generatedAt": "2026-12-16T20:24:26.901Z",
+    "generatedAt": "2026-12-16T20:26:04.223Z",
     "sources": [
       {
         "id": "element-names-pt",
@@ -4151,7 +4151,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Cd] 5p1",
+        "value": "[Kr] 4d10 5s2 5p1",
         "source": "nist-asd"
       }
     },
@@ -4234,7 +4234,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Cd] 5p2",
+        "value": "[Kr] 4d10 5s2 5p2",
         "source": "nist-asd"
       }
     },
@@ -4318,7 +4318,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Cd] 5p3",
+        "value": "[Kr] 4d10 5s2 5p3",
         "source": "nist-asd"
       }
     },
@@ -4402,7 +4402,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Cd] 5p4",
+        "value": "[Kr] 4d10 5s2 5p4",
         "source": "nist-asd"
       }
     },
@@ -4487,7 +4487,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Cd] 5p5",
+        "value": "[Kr] 4d10 5s2 5p5",
         "source": "nist-asd"
       }
     },
@@ -4566,7 +4566,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Cd] 5p6",
+        "value": "[Kr] 4d10 5s2 5p6",
         "source": "nist-asd"
       }
     },
@@ -6684,7 +6684,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Hg] 6p1",
+        "value": "[Xe] 4f14 5d10 6s2 6p1",
         "source": "nist-asd"
       }
     },
@@ -6771,7 +6771,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Hg] 6p2",
+        "value": "[Xe] 4f14 5d10 6s2 6p2",
         "source": "nist-asd"
       }
     },
@@ -6854,7 +6854,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Hg] 6p3",
+        "value": "[Xe] 4f14 5d10 6s2 6p3",
         "source": "nist-asd"
       }
     },
@@ -6928,7 +6928,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Hg] 6p4",
+        "value": "[Xe] 4f14 5d10 6s2 6p4",
         "source": "nist-asd"
       }
     },
@@ -7002,7 +7002,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Hg] 6p5",
+        "value": "[Xe] 4f14 5d10 6s2 6p5",
         "source": "nist-asd"
       }
     },
@@ -7069,7 +7069,7 @@
         "source": "pubchem-periodic-table"
       },
       "groundStateConfiguration": {
-        "value": "[Hg] 6p6",
+        "value": "[Xe] 4f14 5d10 6s2 6p6",
         "source": "nist-asd"
       }
     },

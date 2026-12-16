@@ -41,6 +41,8 @@ describe('adaptador NIST ASD', () => {
     expect(normalizeNistConfiguration('1s')).toBe('1s1');
     expect(normalizeNistConfiguration('[Ar].3d5.4s')).toBe('[Ar] 3d5 4s1');
     expect(normalizeNistConfiguration('[Xe].4f.5d.6s2')).toBe('[Xe] 4f1 5d1 6s2');
+    expect(normalizeNistConfiguration('[Cd].5p')).toBe('[Kr] 4d10 5s2 5p1');
+    expect(normalizeNistConfiguration('[Hg].6p3')).toBe('[Xe] 4f14 5d10 6s2 6p3');
     expect(normalizeNistConfiguration('???')).toBeNull();
   });
 

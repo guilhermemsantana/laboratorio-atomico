@@ -73,7 +73,8 @@ Em 16/12/2026 o pipeline rodou pela primeira vez com acesso às fontes, e a seme
 
 Cerne de gás nobre entre colchetes (opcional) e subníveis separados por espaço, sempre com a contagem: `1s1`,
 `[Ar] 3d5 4s1`, `[Xe] 4f14 5d10 6s1`. A ordem é a da fonte (NIST: por n, depois l); quem consome deve tratar a lista
-sem depender da ordem.
+sem depender da ordem. O NIST usa às vezes cerne que não é gás nobre ("[Cd] 5p" no índio, "[Hg] 6p" no tálio); o
+adaptador expande para o gás nobre ("[Kr] 4d10 5s2 5p1").
 
 ### Categoria
 

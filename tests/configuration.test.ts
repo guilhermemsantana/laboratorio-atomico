@@ -199,8 +199,9 @@ describe('exceções à regra de Aufbau nos dados completos', () => {
         return r.kind === 'ok' && r.configuration.isAufbauException;
       })
       .map((e) => e.symbol);
+    // Lr: o NIST publica [Rn] 5f14 7s2 7p1 (teórica, com efeitos relativísticos); a regra daria 6d1.
     expect(exceptions).toEqual(
-      ['Cr', 'Cu', 'Nb', 'Mo', 'Ru', 'Rh', 'Pd', 'Ag', 'La', 'Ce', 'Gd', 'Pt', 'Au', 'Ac', 'Th', 'Pa', 'U', 'Np', 'Cm'],
+      ['Cr', 'Cu', 'Nb', 'Mo', 'Ru', 'Rh', 'Pd', 'Ag', 'La', 'Ce', 'Gd', 'Pt', 'Au', 'Ac', 'Th', 'Pa', 'U', 'Np', 'Cm', 'Lr'],
     );
   });
 });

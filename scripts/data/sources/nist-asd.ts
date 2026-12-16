@@ -47,13 +47,24 @@ export function nistAsdSource(accessedAt = today()): Source {
 
 const unwrap = (s: string | undefined) => (s ?? '').replace(/^="?/, '').replace(/"$/, '').trim();
 
+/**
+ * O NIST às vezes usa cerne que não é gás nobre ("[Cd].5p" para o índio, "[Hg].6p" para o tálio).
+ * Expandimos para o cerne de gás nobre, que é o formato do esquema.
+ */
+const NON_NOBLE_CORES: Record<string, string[]> = {
+  '[Zn]': ['[Ar]', '3d10', '4s2'],
+  '[Cd]': ['[Kr]', '4d10', '5s2'],
+  '[Hg]': ['[Xe]', '4f14', '5d10', '6s2'],
+};
+
 /** "[Ar].3d5.4s" → "[Ar] 3d5 4s1". Devolve null se algum pedaço não for reconhecido. */
 export function normalizeNistConfiguration(raw: string): string | null {
   const parts = raw.trim().split('.').filter(Boolean);
   if (parts.length === 0) return null;
   const out: string[] = [];
   for (const p of parts) {
-    if (/^\[[A-Z][a-z]?\]$/.test(p)) out.push(p);
+    if (NON_NOBLE_CORES[p]) out.push(...NON_NOBLE_CORES[p]!);
+    else if (/^\[(He|Ne|Ar|Kr|Xe|Rn)\]$/.test(p)) out.push(p);
     else {
       const m = p.match(/^(\d+)([spdfg])(\d*)$/);
       if (!m) return null;
