@@ -41,7 +41,7 @@ export function Legend() {
                 <div className="legend-text">
                   A nuvem não tem borda: a chance de achar o elétron cai rapidamente com a distância, mas nunca chega a zero.
                   As esferas contêm 50% ({pm(0.5)} pm), 90% ({pm(0.9)} pm) e 99% ({pm(0.99)} pm) dessa chance. A de 90% é o
-                  “tamanho” usual nos livros. O raio mais provável é o raio de Bohr ({formatNumber(bohrToPm(1 / o.Z), { maximumFractionDigits: 1 })} pm).
+                  “tamanho” usual nos livros; a de 99% é a mais marcada. O raio mais provável é o raio de Bohr ({formatNumber(bohrToPm(1 / o.Z), { maximumFractionDigits: 1 })} pm).
                 </div>
               </div>
             </div>

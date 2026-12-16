@@ -14,10 +14,12 @@ import { bohrToPm } from '../physics/units';
 import { radiusEnclosingProbability } from '../physics/orbitalSampling';
 import { formatNumber } from '../physics/format';
 
+// Ênfase crescente de dentro para fora (pedido do usuário): 50 % mais clara, 90 % intermediária, 99 % mais marcada,
+// todas discretas para não competir com a nuvem.
 export const SHELL_PROBABILITIES = [
-  { p: 0.5, color: '#9fdcff', opacity: 0.6, dashed: true },
-  { p: 0.9, color: '#d8f1ff', opacity: 0.85, dashed: false },
-  { p: 0.99, color: '#7fd0ff', opacity: 0.35, dashed: true },
+  { p: 0.5, color: '#8fd4ff', opacity: 0.22, lineWidth: 1, surfaceOpacity: 0.008, dashed: true, labelOpacity: 0.55 },
+  { p: 0.9, color: '#a8ddff', opacity: 0.38, lineWidth: 1, surfaceOpacity: 0.012, dashed: true, labelOpacity: 0.75 },
+  { p: 0.99, color: '#c4e8ff', opacity: 0.55, lineWidth: 1.2, surfaceOpacity: 0.018, dashed: false, labelOpacity: 0.9 },
 ] as const;
 
 const CIRCLE_SEGMENTS = 128;
@@ -46,7 +48,7 @@ export function ProbabilityShells({ n, l, Z }: { n: number; l: number; Z: number
         <group key={s.p}>
           <mesh renderOrder={-1}>
             <sphereGeometry args={[s.radius, 64, 48]} />
-            <meshBasicMaterial color={s.color} transparent opacity={s.p === 0.9 ? 0.035 : 0.015} depthWrite={false} side={THREE.DoubleSide} />
+            <meshBasicMaterial color={s.color} transparent opacity={s.surfaceOpacity} depthWrite={false} side={THREE.DoubleSide} />
           </mesh>
           <Billboard>
             <Line
@@ -54,7 +56,7 @@ export function ProbabilityShells({ n, l, Z }: { n: number; l: number; Z: number
               color={s.color}
               transparent
               opacity={s.opacity}
-              lineWidth={s.p === 0.9 ? 1.6 : 1}
+              lineWidth={s.lineWidth}
               dashed={s.dashed}
               dashSize={s.radius * 0.06}
               gapSize={s.radius * 0.05}
@@ -63,7 +65,8 @@ export function ProbabilityShells({ n, l, Z }: { n: number; l: number; Z: number
             {labelsReady && (
               <Html
                 position={[s.radius * Math.SQRT1_2, s.radius * Math.SQRT1_2, 0]}
-                className={`shell-label${s.p === 0.9 ? ' shell-label-main' : ''}`}
+                className="shell-label"
+                style={{ opacity: s.labelOpacity }}
                 zIndexRange={[5, 0]}
               >
                 {formatNumber(s.p * 100)}% · {formatNumber(bohrToPm(s.radius), { maximumFractionDigits: 0 })} pm
