@@ -37,6 +37,9 @@ function useShortcuts() {
         case 'l':
           view.setShowProbabilityShells(!view.showProbabilityShells);
           break;
+        case 'e':
+          view.setShowAxes(!view.showAxes);
+          break;
         case 'f':
           ui.setShowFps(!ui.showFps);
           break;
