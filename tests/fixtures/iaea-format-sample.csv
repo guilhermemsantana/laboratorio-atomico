@@ -1,4 +1,7 @@
-z,n,symbol,radius,unc_r,abundance,unc_a,energy_shift,energy,unc_e,ripl_shift,jp,half_life,operator_hl,unc_hl,unit_hl,half_life_sec,unc_hls,decay_1,decay_1_%,unc_1,decay_2,decay_2_%,unc_2,decay_3,decay_3_%,unc_3,isospin,magnetic_dipole,unc_md,electric_quadrupole,unc_eq,qbm,unc_qb,qbm_n,unc_qbmn,qa,unc_qa,qec,unc_qec,sn,unc_sn,sp,unc_sp,binding,unc_ba,atomic_mass,unc_am,massexcess,unc_me,me_systematics,ensdf_publication_cut-off,ensdf_authors,Extraction_date
-1,0,H,,,99.9855,,,,,,,STABLE,,,,STABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,1007825.031898,,,,,,,
-1,2,H,,,,,,,,,,12.32,,,Y,388789632,,B-,100,,,,,,,,,,,,,,,,,,,,,,,,,2827.2654,,3016049.28132,,,,,,,
-19,21,K,,,0.0117,,,,,,,1.248E+9,,,Y,3.938E+16,,B-,89.28,,EC,10.72,,,,,,,,,,,,,,,,,,,,,,8538.0258,,39963998.166,,,,,,,
+z,n,symbol,radius,unc_r,abundance,unc_a,energy_shift,energy,unc_e,ripl_shift,jp,half_life,operator_hl,unc_hl,unit_hl,half_life_sec,unc_hls,decay_1,decay_1_%,unc_1,decay_2,decay_2_%,unc_2,decay_3,decay_3_%,unc_3,isospin,magnetic_dipole,unc_md,electric_quadrupole,unc_eq,qbm,unc_qb,qbm_n,unc_qbmn,qa,unc_qa,qec,unc_qec,sn,unc_sn,sp,unc_sp,binding,unc_ba,atomic_mass,unc_am,massexcess,unc_me,me_systematics,discovery,ENSDFpublicationcut-off,ENSDFauthors,Extraction_date
+1,0,H,,,99.9855,,,,,,,STABLE,,,,STABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,1007825.031898,,,,,,,,
+1,2,H,,,,,,,,,,12.32,,,Y,388789632,,B-,100,,,,,,,,,,,,,,,,,,,,,,,,,2827.2654,,3016049.28132,,,,,,,,
+19,21,K,,,0.0117,,,,,,,1.248E+9,,,Y,3.938E+16,,B-,89.28,,EC,10.72,,,,,,,,,,,,,,,,,,,,,,8538.0258,,39963998.166,,,,,,,,
+1,5,H,,,,,,0,,,,1.55,,44,MeV,2.943469129492811e-22,8.355654303076366e-23,,,,,,,,,,,,,,,24283.6294,254.1268,22573.1725,254.9126,,,,,-911.9594,269.4075,,,961.6395,42.3545,6044955.437,272.816,41875.725,254.127,N,1984,23-March-2017,J.E. Purcell and  C.G. Sheu,2023-10-18
+10,24,Ne,,,,,,0,,,0+,60,GT,,ns,0.00000006,,B-,,,B-N,,,B-2N,,,,,,,,21161,789,20990,682,,,,,1360,789,,,6287,15,34056728,551,52842,513,Y,2002,28-May-2012,NINEL NICA and  BALRAJ SINGH,2023-10-18
+34,46,Se,4.1400,0.0018,49.80,0.36,,0,,,0+,STABLE,,,,,,2B-,,,,,,,,,,2.3,0.9,,,-1870.4623,0.3095,-9762.7379,0.3369,-6971.505,0.9469,-5544.886,3.465,9913.3395,0.9653,11412.3774,5.2406,8710.8142,0.0118,79916521.761,1.016,-77759.487,0.947,N,1922,22-Jun-2005,BALRAJ SINGH,2023-10-18

@@ -46,8 +46,11 @@ export function parsePubchem(json: string): Map<number, ElementPatch> {
     const Z = num(get('AtomicNumber'));
     if (Z === null) continue;
 
+    // "Expected to be a Gas" é previsão, não medida: fica como dado indisponível.
     const stateText = get('StandardState').toLowerCase();
-    const state = stateText.includes('gas')
+    const state = stateText.includes('expected')
+      ? null
+      : stateText.includes('gas')
       ? 'gas'
       : stateText.includes('liquid')
         ? 'liquid'
@@ -65,7 +68,10 @@ export function parsePubchem(json: string): Map<number, ElementPatch> {
     const melt = num(get('MeltingPoint'));
     const boil = num(get('BoilingPoint'));
     const dens = num(get('Density'));
-    const config = get('ElectronConfiguration').trim();
+    // Configurações marcadas "(predicted)" ou "(calculated)" são teóricas: guardamos sem o sufixo e com nota.
+    const configRaw = get('ElectronConfiguration').trim();
+    const configTheoretical = /\((predicted|calculated)\)/i.test(configRaw);
+    const config = configRaw.replace(/\s*\((predicted|calculated)\)\s*/gi, ' ').trim();
     const category = get('GroupBlock').trim();
 
     out.set(Z, {
@@ -80,7 +86,11 @@ export function parsePubchem(json: string): Map<number, ElementPatch> {
       boilingPointK: wrap(boil !== null && boil > 0 ? boil : null),
       densityGPerCm3: wrap(dens !== null && dens > 0 ? dens : null),
       yearDiscovered: wrap(year),
-      groundStateConfiguration: wrap(config || null),
+      groundStateConfiguration: config
+        ? configTheoretical
+          ? { value: config, source: src, note: 'Configuração teórica (prevista ou calculada), não medida.' }
+          : { value: config, source: src }
+        : null,
     });
   }
   return out;

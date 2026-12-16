@@ -74,7 +74,7 @@
   "nuclides": [
     {
       "Z": 1, "N": 0,
-      "atomicMassU": { "value": 1.00782503223, "source": "ame2020" },
+      "atomicMassU": { "value": 1.007825031898, "source": "ame2020" },
       "naturalAbundancePercent": { "value": { "value": null, "range": [99.972, 99.999] }, "source": "ciaaw-isotopic-2013", "note": "Faixa de variação natural da fração molar." },
       "halfLife": { "value": { "kind": "stable" }, "source": "nubase2020" },
       "decayModes": { "value": [], "source": "nubase2020" },
@@ -82,7 +82,7 @@
     },
     {
       "Z": 1, "N": 1,
-      "atomicMassU": { "value": 2.01410177812, "source": "ame2020" },
+      "atomicMassU": { "value": 2.014101777844, "source": "ame2020" },
       "naturalAbundancePercent": { "value": { "value": null, "range": [0.001, 0.028] }, "source": "ciaaw-isotopic-2013", "note": "Faixa de variação natural da fração molar." },
       "halfLife": { "value": { "kind": "stable" }, "source": "nubase2020" },
       "decayModes": { "value": [], "source": "nubase2020" },
