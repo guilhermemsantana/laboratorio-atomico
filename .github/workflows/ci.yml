@@ -1,20 +1,72 @@
+# CI do Laboratório Atômico: lint, tipos, testes, dados e build a cada push no
+# main e em todo pull request. Só leitura do repositório; execuções antigas do
+# mesmo branch são canceladas quando chega um commit novo.
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Sem telemetria nem perguntas interativas.
+  CI: true
+  NPM_CONFIG_FUND: false
+  NPM_CONFIG_AUDIT: false
+
 jobs:
   check:
+    name: Lint, tipos, testes e build (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # 22 = versão do .nvmrc (a do Mac); 20.19 = mínimo declarado em package.json "engines".
+        node: ['22', '20.19']
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
           cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run data:validate
-      - run: npm run build
+
+      - name: Instalar dependências (exatamente as do package-lock)
+        run: npm ci
+
+      - name: Lint (inclui a regra de dependência entre módulos)
+        run: npm run lint
+
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+
+      - name: Testes (Vitest)
+        # CI=true faz o Vitest recusar testes esquecidos com .only.
+        run: npm test
+
+      - name: Validar dados científicos
+        run: npm run data:validate
+
+      - name: Build estático
+        run: npm run build
+
+      - name: Nada gerado fora do lugar
+        # O build e os testes não podem alterar arquivos versionados (ex.: JSON de dados).
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Arquivos versionados mudaram durante o CI:"
+            git status --porcelain
+            git --no-pager diff --stat
+            exit 1
+          fi

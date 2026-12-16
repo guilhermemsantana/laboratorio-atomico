@@ -189,18 +189,5 @@ describe('dados embarcados', () => {
   });
 });
 
-describe('exceções à regra de Aufbau nos dados completos', () => {
-  const complete = elementsFile.elements.every((e) => e.groundStateConfiguration);
-
-  it.skipIf(!complete)('são exatamente as que a fonte publica (Cr, Cu, Nb, Mo...)', () => {
-    const exceptions = elementsFile.elements
-      .filter((e) => {
-        const r = electronConfiguration({ Z: e.Z, electrons: e.Z, neutralFromData: e.groundStateConfiguration });
-        return r.kind === 'ok' && r.configuration.isAufbauException;
-      })
-      .map((e) => e.symbol);
-    expect(exceptions).toEqual(
-      ['Cr', 'Cu', 'Nb', 'Mo', 'Ru', 'Rh', 'Pd', 'Ag', 'La', 'Ce', 'Gd', 'Pt', 'Au', 'Ac', 'Th', 'Pa', 'U', 'Np', 'Cm'],
-    );
-  });
-});
+// A lista completa de exceções à ordem de Aufbau é conferida contra o NIST em
+// configurationReference.test.ts.
