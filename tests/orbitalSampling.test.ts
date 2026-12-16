@@ -49,3 +49,17 @@ describe('amostragem de Monte Carlo do orbital 1s', () => {
     expect(() => sampleOrbitalPoints({ Z: 1, n: 1, l: 1, m: 0, count: 10, seed: 1 })).toThrow(/inválidos/);
   });
 });
+
+describe('esferas de probabilidade', () => {
+  it('batem com a distribuição acumulada exata do 1s', async () => {
+    const { radiusEnclosingProbability } = await import('../src/physics/orbitalSampling');
+    for (const p of [0.5, 0.9, 0.99]) {
+      for (const Z of [1, 2]) {
+        const r = radiusEnclosingProbability(1, 0, Z, p);
+        expect(cumulativeRadial1s(Z, r)).toBeCloseTo(p, 5);
+      }
+    }
+    // Valores de referência para o hidrogênio (em a₀): 50 % ≈ 1,34; 90 % ≈ 2,66; 99 % ≈ 4,20.
+    expect(radiusEnclosingProbability(1, 0, 1, 0.9)).toBeCloseTo(2.661, 2);
+  });
+});

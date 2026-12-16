@@ -34,6 +34,9 @@ function useShortcuts() {
         case 'g':
           view.setAutoRotate(!view.autoRotate);
           break;
+        case 'l':
+          view.setShowProbabilityShells(!view.showProbabilityShells);
+          break;
         case 'f':
           ui.setShowFps(!ui.showFps);
           break;
