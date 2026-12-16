@@ -28,7 +28,7 @@ export interface ViewState {
   autoRotate: boolean;
   /** Mostra as esferas que contêm 50 %, 90 % e 99 % da probabilidade (referência visual, não borda real). */
   showProbabilityShells: boolean;
-  /** Mostra os eixos x, y, z passando pelo átomo em foco. */
+  /** Mostra os eixos x, y, z com origem no canto (átomo no octante positivo). */
   showAxes: boolean;
   /** Comando pendente para a câmera; `id` muda a cada pedido para disparar a animação. */
   cameraCommand: (CameraCommand & { id: number }) | null;
