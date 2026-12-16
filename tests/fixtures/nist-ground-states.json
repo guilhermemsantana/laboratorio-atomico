@@ -1,0 +1,1421 @@
+{
+  "description": "Configurações eletrônicas do estado fundamental dos átomos neutros (elements, Z = 1 a 108) e dos cátions de carga +1 (cations, Z = 2 a 108), copiadas do NIST ASD para servir de referência independente nos testes. O NIST não publica estado fundamental para Z > 108.",
+  "source": {
+    "name": "NIST Atomic Spectra Database, Ground States and Ionization Energies",
+    "citation": "Kramida, A., Ralchenko, Yu., Reader, J. and NIST ASD Team, NIST Atomic Spectra Database, National Institute of Standards and Technology, Gaithersburg, MD.",
+    "url": "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html",
+    "query": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-Og+I&units=1&format=2&order=0&at_num_out=on&sp_name_out=on&ion_charge_out=on&el_name_out=on&seq_out=on&shells_out=on&level_out=on&e_out=0&unc_out=on&biblio=on  (cátions: spectra=H-Og+II)",
+    "retrieved": "2026-12-16",
+    "license": "Dados do NIST: uso permitido com citação da fonte (ver https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications). Aqui só os campos 'Ground Shells' e 'Ground Level', para testes."
+  },
+  "cores": {
+    "[Ne]": "1s2.2s2.2p6",
+    "[Ar]": "1s2.2s2.2p6.3s2.3p6",
+    "[Kr]": "1s2.2s2.2p6.3s2.3p6.3d10.4s2.4p6",
+    "[Cd]": "1s2.2s2.2p6.3s2.3p6.3d10.4s2.4p6.4d10.5s2",
+    "[Xe]": "1s2.2s2.2p6.3s2.3p6.3d10.4s2.4p6.4d10.5s2.5p6",
+    "[Hg]": "1s2.2s2.2p6.3s2.3p6.3d10.4s2.4p6.4d10.5s2.5p6.4f14.5d10.6s2",
+    "[Rn]": "1s2.2s2.2p6.3s2.3p6.3d10.4s2.4p6.4d10.5s2.5p6.4f14.5d10.6s2.6p6"
+  },
+  "elements": [
+    {
+      "Z": 1,
+      "symbol": "H",
+      "groundShells": "1s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 2,
+      "symbol": "He",
+      "groundShells": "1s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 3,
+      "symbol": "Li",
+      "groundShells": "1s2.2s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 4,
+      "symbol": "Be",
+      "groundShells": "1s2.2s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 5,
+      "symbol": "B",
+      "groundShells": "1s2.2s2.2p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 6,
+      "symbol": "C",
+      "groundShells": "1s2.2s2.2p2",
+      "groundLevel": "3P0"
+    },
+    {
+      "Z": 7,
+      "symbol": "N",
+      "groundShells": "1s2.2s2.2p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 8,
+      "symbol": "O",
+      "groundShells": "1s2.2s2.2p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 9,
+      "symbol": "F",
+      "groundShells": "1s2.2s2.2p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 10,
+      "symbol": "Ne",
+      "groundShells": "1s2.2s2.2p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 11,
+      "symbol": "Na",
+      "groundShells": "[Ne].3s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 12,
+      "symbol": "Mg",
+      "groundShells": "[Ne].3s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 13,
+      "symbol": "Al",
+      "groundShells": "[Ne].3s2.3p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 14,
+      "symbol": "Si",
+      "groundShells": "[Ne].3s2.3p2",
+      "groundLevel": "3P0"
+    },
+    {
+      "Z": 15,
+      "symbol": "P",
+      "groundShells": "[Ne].3s2.3p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 16,
+      "symbol": "S",
+      "groundShells": "[Ne].3s2.3p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 17,
+      "symbol": "Cl",
+      "groundShells": "[Ne].3s2.3p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 18,
+      "symbol": "Ar",
+      "groundShells": "[Ne].3s2.3p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 19,
+      "symbol": "K",
+      "groundShells": "[Ar].4s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 20,
+      "symbol": "Ca",
+      "groundShells": "[Ar].4s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 21,
+      "symbol": "Sc",
+      "groundShells": "[Ar].3d.4s2",
+      "groundLevel": "2D<3/2>"
+    },
+    {
+      "Z": 22,
+      "symbol": "Ti",
+      "groundShells": "[Ar].3d2.4s2",
+      "groundLevel": "3F<2>"
+    },
+    {
+      "Z": 23,
+      "symbol": "V",
+      "groundShells": "[Ar].3d3.4s2",
+      "groundLevel": "4F<3/2>"
+    },
+    {
+      "Z": 24,
+      "symbol": "Cr",
+      "groundShells": "[Ar].3d5.4s",
+      "groundLevel": "7S<3>"
+    },
+    {
+      "Z": 25,
+      "symbol": "Mn",
+      "groundShells": "[Ar].3d5.4s2",
+      "groundLevel": "6S<5/2>"
+    },
+    {
+      "Z": 26,
+      "symbol": "Fe",
+      "groundShells": "[Ar].3d6.4s2",
+      "groundLevel": "5D<4>"
+    },
+    {
+      "Z": 27,
+      "symbol": "Co",
+      "groundShells": "[Ar].3d7.4s2",
+      "groundLevel": "4F<9/2>"
+    },
+    {
+      "Z": 28,
+      "symbol": "Ni",
+      "groundShells": "[Ar].3d8.4s2",
+      "groundLevel": "3F<4>"
+    },
+    {
+      "Z": 29,
+      "symbol": "Cu",
+      "groundShells": "[Ar].3d10.4s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 30,
+      "symbol": "Zn",
+      "groundShells": "[Ar].3d10.4s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 31,
+      "symbol": "Ga",
+      "groundShells": "[Ar].3d10.4s2.4p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 32,
+      "symbol": "Ge",
+      "groundShells": "[Ar].3d10.4s2.4p2",
+      "groundLevel": "3P0"
+    },
+    {
+      "Z": 33,
+      "symbol": "As",
+      "groundShells": "[Ar].3d10.4s2.4p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 34,
+      "symbol": "Se",
+      "groundShells": "[Ar].3d10.4s2.4p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 35,
+      "symbol": "Br",
+      "groundShells": "[Ar].3d10.4s2.4p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 36,
+      "symbol": "Kr",
+      "groundShells": "[Ar].3d10.4s2.4p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 37,
+      "symbol": "Rb",
+      "groundShells": "[Kr].5s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 38,
+      "symbol": "Sr",
+      "groundShells": "[Kr].5s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 39,
+      "symbol": "Y",
+      "groundShells": "[Kr].4d.5s2",
+      "groundLevel": "2D<3/2>"
+    },
+    {
+      "Z": 40,
+      "symbol": "Zr",
+      "groundShells": "[Kr].4d2.5s2",
+      "groundLevel": "3F<2>"
+    },
+    {
+      "Z": 41,
+      "symbol": "Nb",
+      "groundShells": "[Kr].4d4.5s",
+      "groundLevel": "6D<1/2>"
+    },
+    {
+      "Z": 42,
+      "symbol": "Mo",
+      "groundShells": "[Kr].4d5.5s",
+      "groundLevel": "7S<3>"
+    },
+    {
+      "Z": 43,
+      "symbol": "Tc",
+      "groundShells": "[Kr].4d5.5s2",
+      "groundLevel": "6S<5/2>"
+    },
+    {
+      "Z": 44,
+      "symbol": "Ru",
+      "groundShells": "[Kr].4d7.5s",
+      "groundLevel": "5F<5>"
+    },
+    {
+      "Z": 45,
+      "symbol": "Rh",
+      "groundShells": "[Kr].4d8.5s",
+      "groundLevel": "4F<9/2>"
+    },
+    {
+      "Z": 46,
+      "symbol": "Pd",
+      "groundShells": "[Kr].4d10",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 47,
+      "symbol": "Ag",
+      "groundShells": "[Kr].4d10.5s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 48,
+      "symbol": "Cd",
+      "groundShells": "[Kr].4d10.5s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 49,
+      "symbol": "In",
+      "groundShells": "[Cd].5p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 50,
+      "symbol": "Sn",
+      "groundShells": "[Cd].5p2",
+      "groundLevel": "3P0"
+    },
+    {
+      "Z": 51,
+      "symbol": "Sb",
+      "groundShells": "[Cd].5p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 52,
+      "symbol": "Te",
+      "groundShells": "[Cd].5p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 53,
+      "symbol": "I",
+      "groundShells": "[Cd].5p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 54,
+      "symbol": "Xe",
+      "groundShells": "[Cd].5p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 55,
+      "symbol": "Cs",
+      "groundShells": "[Xe].6s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 56,
+      "symbol": "Ba",
+      "groundShells": "[Xe].6s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 57,
+      "symbol": "La",
+      "groundShells": "[Xe].5d.6s2",
+      "groundLevel": "2D<3/2>"
+    },
+    {
+      "Z": 58,
+      "symbol": "Ce",
+      "groundShells": "[Xe].4f.5d.6s2",
+      "groundLevel": "1G*<4>"
+    },
+    {
+      "Z": 59,
+      "symbol": "Pr",
+      "groundShells": "[Xe].4f3.6s2",
+      "groundLevel": "4I*<9/2>"
+    },
+    {
+      "Z": 60,
+      "symbol": "Nd",
+      "groundShells": "[Xe].4f4.6s2",
+      "groundLevel": "5I<4>"
+    },
+    {
+      "Z": 61,
+      "symbol": "Pm",
+      "groundShells": "[Xe].4f5.6s2",
+      "groundLevel": "6H*<5/2>"
+    },
+    {
+      "Z": 62,
+      "symbol": "Sm",
+      "groundShells": "[Xe].4f6.6s2",
+      "groundLevel": "7F0"
+    },
+    {
+      "Z": 63,
+      "symbol": "Eu",
+      "groundShells": "[Xe].4f7.6s2",
+      "groundLevel": "8S*<7/2>"
+    },
+    {
+      "Z": 64,
+      "symbol": "Gd",
+      "groundShells": "[Xe].4f7.5d.6s2",
+      "groundLevel": "9D*<2>"
+    },
+    {
+      "Z": 65,
+      "symbol": "Tb",
+      "groundShells": "[Xe].4f9.6s2",
+      "groundLevel": "6H*<15/2>"
+    },
+    {
+      "Z": 66,
+      "symbol": "Dy",
+      "groundShells": "[Xe].4f10.6s2",
+      "groundLevel": "5I<8>"
+    },
+    {
+      "Z": 67,
+      "symbol": "Ho",
+      "groundShells": "[Xe].4f11.6s2",
+      "groundLevel": "4I*<15/2>"
+    },
+    {
+      "Z": 68,
+      "symbol": "Er",
+      "groundShells": "[Xe].4f12.6s2",
+      "groundLevel": "3H<6>"
+    },
+    {
+      "Z": 69,
+      "symbol": "Tm",
+      "groundShells": "[Xe].4f13.6s2",
+      "groundLevel": "2F*<7/2>"
+    },
+    {
+      "Z": 70,
+      "symbol": "Yb",
+      "groundShells": "[Xe].4f14.6s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 71,
+      "symbol": "Lu",
+      "groundShells": "[Xe].4f14.5d.6s2",
+      "groundLevel": "2D<3/2>"
+    },
+    {
+      "Z": 72,
+      "symbol": "Hf",
+      "groundShells": "[Xe].4f14.5d2.6s2",
+      "groundLevel": "3F<2>"
+    },
+    {
+      "Z": 73,
+      "symbol": "Ta",
+      "groundShells": "[Xe].4f14.5d3.6s2",
+      "groundLevel": "4F<3/2>"
+    },
+    {
+      "Z": 74,
+      "symbol": "W",
+      "groundShells": "[Xe].4f14.5d4.6s2",
+      "groundLevel": "5D0"
+    },
+    {
+      "Z": 75,
+      "symbol": "Re",
+      "groundShells": "[Xe].4f14.5d5.6s2",
+      "groundLevel": "6S<5/2>"
+    },
+    {
+      "Z": 76,
+      "symbol": "Os",
+      "groundShells": "[Xe].4f14.5d6.6s2",
+      "groundLevel": "5D<4>"
+    },
+    {
+      "Z": 77,
+      "symbol": "Ir",
+      "groundShells": "[Xe].4f14.5d7.6s2",
+      "groundLevel": "4F<9/2>"
+    },
+    {
+      "Z": 78,
+      "symbol": "Pt",
+      "groundShells": "[Xe].4f14.5d9.6s",
+      "groundLevel": "3D<3>"
+    },
+    {
+      "Z": 79,
+      "symbol": "Au",
+      "groundShells": "[Xe].4f14.5d10.6s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 80,
+      "symbol": "Hg",
+      "groundShells": "[Xe].4f14.5d10.6s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 81,
+      "symbol": "Tl",
+      "groundShells": "[Hg].6p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 82,
+      "symbol": "Pb",
+      "groundShells": "[Hg].6p2",
+      "groundLevel": "(1/2,1/2)0"
+    },
+    {
+      "Z": 83,
+      "symbol": "Bi",
+      "groundShells": "[Hg].6p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 84,
+      "symbol": "Po",
+      "groundShells": "[Hg].6p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 85,
+      "symbol": "At",
+      "groundShells": "[Hg].6p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 86,
+      "symbol": "Rn",
+      "groundShells": "[Hg].6p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 87,
+      "symbol": "Fr",
+      "groundShells": "[Rn].7s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 88,
+      "symbol": "Ra",
+      "groundShells": "[Rn].7s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 89,
+      "symbol": "Ac",
+      "groundShells": "[Rn].6d.7s2",
+      "groundLevel": "2D<3/2>"
+    },
+    {
+      "Z": 90,
+      "symbol": "Th",
+      "groundShells": "[Rn].6d2.7s2",
+      "groundLevel": "3F<2>"
+    },
+    {
+      "Z": 91,
+      "symbol": "Pa",
+      "groundShells": "[Rn].5f2.6d.7s2",
+      "groundLevel": "4K<11/2>"
+    },
+    {
+      "Z": 92,
+      "symbol": "U",
+      "groundShells": "[Rn].5f3.6d.7s2",
+      "groundLevel": "5L*<6>"
+    },
+    {
+      "Z": 93,
+      "symbol": "Np",
+      "groundShells": "[Rn].5f4.6d.7s2",
+      "groundLevel": "6L<11/2>"
+    },
+    {
+      "Z": 94,
+      "symbol": "Pu",
+      "groundShells": "[Rn].5f6.7s2",
+      "groundLevel": "7F0"
+    },
+    {
+      "Z": 95,
+      "symbol": "Am",
+      "groundShells": "[Rn].5f7.7s2",
+      "groundLevel": "8S*<7/2>"
+    },
+    {
+      "Z": 96,
+      "symbol": "Cm",
+      "groundShells": "[Rn].5f7.6d.7s2",
+      "groundLevel": "9D*<2>"
+    },
+    {
+      "Z": 97,
+      "symbol": "Bk",
+      "groundShells": "[Rn].5f9.7s2",
+      "groundLevel": "6H*<15/2>"
+    },
+    {
+      "Z": 98,
+      "symbol": "Cf",
+      "groundShells": "[Rn].5f10.7s2",
+      "groundLevel": "5I<8>"
+    },
+    {
+      "Z": 99,
+      "symbol": "Es",
+      "groundShells": "[Rn].5f11.7s2",
+      "groundLevel": "4I*<15/2>"
+    },
+    {
+      "Z": 100,
+      "symbol": "Fm",
+      "groundShells": "[Rn].5f12.7s2",
+      "groundLevel": "3H<6>"
+    },
+    {
+      "Z": 101,
+      "symbol": "Md",
+      "groundShells": "[Rn].5f13.7s2",
+      "groundLevel": "2F*<7/2>"
+    },
+    {
+      "Z": 102,
+      "symbol": "No",
+      "groundShells": "[Rn].5f14.7s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 103,
+      "symbol": "Lr",
+      "groundShells": "[Rn].5f14.7s2.7p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 104,
+      "symbol": "Rf",
+      "groundShells": "[Rn].5f14.6d2.7s2",
+      "groundLevel": "3F<2>"
+    },
+    {
+      "Z": 105,
+      "symbol": "Db",
+      "groundShells": "[Rn].5f14.6d3.7s2",
+      "groundLevel": "4F<3/2>"
+    },
+    {
+      "Z": 106,
+      "symbol": "Sg",
+      "groundShells": "[Rn].5f14.6d4.7s2",
+      "groundLevel": "0"
+    },
+    {
+      "Z": 107,
+      "symbol": "Bh",
+      "groundShells": "[Rn].5f14.6d5.7s2",
+      "groundLevel": "<5/2>"
+    },
+    {
+      "Z": 108,
+      "symbol": "Hs",
+      "groundShells": "[Rn].5f14.6d6.7s2",
+      "groundLevel": "<4>"
+    }
+  ],
+  "cations": [
+    {
+      "Z": 2,
+      "symbol": "He",
+      "charge": 1,
+      "groundShells": "1s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 3,
+      "symbol": "Li",
+      "charge": 1,
+      "groundShells": "1s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 4,
+      "symbol": "Be",
+      "charge": 1,
+      "groundShells": "1s2.2s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 5,
+      "symbol": "B",
+      "charge": 1,
+      "groundShells": "1s2.2s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 6,
+      "symbol": "C",
+      "charge": 1,
+      "groundShells": "1s2.2s2.2p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 7,
+      "symbol": "N",
+      "charge": 1,
+      "groundShells": "1s2.2s2.2p2",
+      "groundLevel": "3P0"
+    },
+    {
+      "Z": 8,
+      "symbol": "O",
+      "charge": 1,
+      "groundShells": "1s2.2s2.2p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 9,
+      "symbol": "F",
+      "charge": 1,
+      "groundShells": "1s2.2s2.2p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 10,
+      "symbol": "Ne",
+      "charge": 1,
+      "groundShells": "1s2.2s2.2p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 11,
+      "symbol": "Na",
+      "charge": 1,
+      "groundShells": "1s2.2s2.2p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 12,
+      "symbol": "Mg",
+      "charge": 1,
+      "groundShells": "[Ne].3s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 13,
+      "symbol": "Al",
+      "charge": 1,
+      "groundShells": "[Ne].3s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 14,
+      "symbol": "Si",
+      "charge": 1,
+      "groundShells": "[Ne].3s2.3p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 15,
+      "symbol": "P",
+      "charge": 1,
+      "groundShells": "[Ne].3s2.3p2",
+      "groundLevel": "3P0"
+    },
+    {
+      "Z": 16,
+      "symbol": "S",
+      "charge": 1,
+      "groundShells": "[Ne].3s2.3p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 17,
+      "symbol": "Cl",
+      "charge": 1,
+      "groundShells": "[Ne].3s2.3p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 18,
+      "symbol": "Ar",
+      "charge": 1,
+      "groundShells": "[Ne].3s2.3p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 19,
+      "symbol": "K",
+      "charge": 1,
+      "groundShells": "[Ne].3s2.3p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 20,
+      "symbol": "Ca",
+      "charge": 1,
+      "groundShells": "[Ar].4s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 21,
+      "symbol": "Sc",
+      "charge": 1,
+      "groundShells": "[Ar].3d.4s",
+      "groundLevel": "3D<1>"
+    },
+    {
+      "Z": 22,
+      "symbol": "Ti",
+      "charge": 1,
+      "groundShells": "[Ar].3d2.4s",
+      "groundLevel": "4F<3/2>"
+    },
+    {
+      "Z": 23,
+      "symbol": "V",
+      "charge": 1,
+      "groundShells": "[Ar].3d4",
+      "groundLevel": "5D0"
+    },
+    {
+      "Z": 24,
+      "symbol": "Cr",
+      "charge": 1,
+      "groundShells": "[Ar].3d5",
+      "groundLevel": "6S<5/2>"
+    },
+    {
+      "Z": 25,
+      "symbol": "Mn",
+      "charge": 1,
+      "groundShells": "[Ar].3d5.4s",
+      "groundLevel": "7S<3>"
+    },
+    {
+      "Z": 26,
+      "symbol": "Fe",
+      "charge": 1,
+      "groundShells": "[Ar].3d6.4s",
+      "groundLevel": "6D<9/2>"
+    },
+    {
+      "Z": 27,
+      "symbol": "Co",
+      "charge": 1,
+      "groundShells": "[Ar].3d8",
+      "groundLevel": "3F<4>"
+    },
+    {
+      "Z": 28,
+      "symbol": "Ni",
+      "charge": 1,
+      "groundShells": "[Ar].3d9",
+      "groundLevel": "2D<5/2>"
+    },
+    {
+      "Z": 29,
+      "symbol": "Cu",
+      "charge": 1,
+      "groundShells": "[Ar].3d10",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 30,
+      "symbol": "Zn",
+      "charge": 1,
+      "groundShells": "[Ar].3d10.4s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 31,
+      "symbol": "Ga",
+      "charge": 1,
+      "groundShells": "[Ar].3d10.4s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 32,
+      "symbol": "Ge",
+      "charge": 1,
+      "groundShells": "[Ar].3d10.4s2.4p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 33,
+      "symbol": "As",
+      "charge": 1,
+      "groundShells": "[Ar].3d10.4s2.4p2",
+      "groundLevel": "3P0"
+    },
+    {
+      "Z": 34,
+      "symbol": "Se",
+      "charge": 1,
+      "groundShells": "[Ar].3d10.4s2.4p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 35,
+      "symbol": "Br",
+      "charge": 1,
+      "groundShells": "[Ar].3d10.4s2.4p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 36,
+      "symbol": "Kr",
+      "charge": 1,
+      "groundShells": "[Ar].3d10.4s2.4p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 37,
+      "symbol": "Rb",
+      "charge": 1,
+      "groundShells": "[Ar].3d10.4s2.4p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 38,
+      "symbol": "Sr",
+      "charge": 1,
+      "groundShells": "[Kr].5s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 39,
+      "symbol": "Y",
+      "charge": 1,
+      "groundShells": "[Kr].5s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 40,
+      "symbol": "Zr",
+      "charge": 1,
+      "groundShells": "[Kr].4d2.5s",
+      "groundLevel": "4F<3/2>"
+    },
+    {
+      "Z": 41,
+      "symbol": "Nb",
+      "charge": 1,
+      "groundShells": "[Kr].4d4",
+      "groundLevel": "5D0"
+    },
+    {
+      "Z": 42,
+      "symbol": "Mo",
+      "charge": 1,
+      "groundShells": "[Kr].4d5",
+      "groundLevel": "6S<5/2>"
+    },
+    {
+      "Z": 43,
+      "symbol": "Tc",
+      "charge": 1,
+      "groundShells": "[Kr].4d5.5s",
+      "groundLevel": "7S<3>"
+    },
+    {
+      "Z": 44,
+      "symbol": "Ru",
+      "charge": 1,
+      "groundShells": "[Kr].4d7",
+      "groundLevel": "4F<9/2>"
+    },
+    {
+      "Z": 45,
+      "symbol": "Rh",
+      "charge": 1,
+      "groundShells": "[Kr].4d8",
+      "groundLevel": "3F<4>"
+    },
+    {
+      "Z": 46,
+      "symbol": "Pd",
+      "charge": 1,
+      "groundShells": "[Kr].4d9",
+      "groundLevel": "2D<5/2>"
+    },
+    {
+      "Z": 47,
+      "symbol": "Ag",
+      "charge": 1,
+      "groundShells": "[Kr].4d10",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 48,
+      "symbol": "Cd",
+      "charge": 1,
+      "groundShells": "[Kr].4d10.5s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 49,
+      "symbol": "In",
+      "charge": 1,
+      "groundShells": "[Kr].4d10.5s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 50,
+      "symbol": "Sn",
+      "charge": 1,
+      "groundShells": "[Cd].5p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 51,
+      "symbol": "Sb",
+      "charge": 1,
+      "groundShells": "[Cd].5p2",
+      "groundLevel": "3P0"
+    },
+    {
+      "Z": 52,
+      "symbol": "Te",
+      "charge": 1,
+      "groundShells": "[Cd].5p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 53,
+      "symbol": "I",
+      "charge": 1,
+      "groundShells": "[Cd].5p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 54,
+      "symbol": "Xe",
+      "charge": 1,
+      "groundShells": "[Cd].5p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 55,
+      "symbol": "Cs",
+      "charge": 1,
+      "groundShells": "[Cd].5p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 56,
+      "symbol": "Ba",
+      "charge": 1,
+      "groundShells": "[Xe].6s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 57,
+      "symbol": "La",
+      "charge": 1,
+      "groundShells": "[Xe].5d2",
+      "groundLevel": "3F<2>"
+    },
+    {
+      "Z": 58,
+      "symbol": "Ce",
+      "charge": 1,
+      "groundShells": "[Xe].4f.5d2",
+      "groundLevel": "4H*<7/2>"
+    },
+    {
+      "Z": 59,
+      "symbol": "Pr",
+      "charge": 1,
+      "groundShells": "[Xe].4f3.6s",
+      "groundLevel": "(9/2,1/2)*<4>"
+    },
+    {
+      "Z": 60,
+      "symbol": "Nd",
+      "charge": 1,
+      "groundShells": "[Xe].4f4.6s",
+      "groundLevel": "6I<7/2>"
+    },
+    {
+      "Z": 61,
+      "symbol": "Pm",
+      "charge": 1,
+      "groundShells": "[Xe].4f5.6s",
+      "groundLevel": "7H*<2>"
+    },
+    {
+      "Z": 62,
+      "symbol": "Sm",
+      "charge": 1,
+      "groundShells": "[Xe].4f6.6s",
+      "groundLevel": "8F<1/2>"
+    },
+    {
+      "Z": 63,
+      "symbol": "Eu",
+      "charge": 1,
+      "groundShells": "[Xe].4f7.6s",
+      "groundLevel": "9S*<4>"
+    },
+    {
+      "Z": 64,
+      "symbol": "Gd",
+      "charge": 1,
+      "groundShells": "[Xe].4f7.5d.6s",
+      "groundLevel": "10D*<5/2>"
+    },
+    {
+      "Z": 65,
+      "symbol": "Tb",
+      "charge": 1,
+      "groundShells": "[Xe].4f9.6s",
+      "groundLevel": "(15/2,1/2)*<8>"
+    },
+    {
+      "Z": 66,
+      "symbol": "Dy",
+      "charge": 1,
+      "groundShells": "[Xe].4f10.6s",
+      "groundLevel": "(8,1/2)<17/2>"
+    },
+    {
+      "Z": 67,
+      "symbol": "Ho",
+      "charge": 1,
+      "groundShells": "[Xe].4f11.6s",
+      "groundLevel": "(15/2,1/2)*<8>"
+    },
+    {
+      "Z": 68,
+      "symbol": "Er",
+      "charge": 1,
+      "groundShells": "[Xe].4f12.6s",
+      "groundLevel": "(6,1/2)<13/2>"
+    },
+    {
+      "Z": 69,
+      "symbol": "Tm",
+      "charge": 1,
+      "groundShells": "[Xe].4f13.6s",
+      "groundLevel": "(7/2,1/2)*<4>"
+    },
+    {
+      "Z": 70,
+      "symbol": "Yb",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.6s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 71,
+      "symbol": "Lu",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.6s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 72,
+      "symbol": "Hf",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d.6s2",
+      "groundLevel": "2D<3/2>"
+    },
+    {
+      "Z": 73,
+      "symbol": "Ta",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d3.6s",
+      "groundLevel": "5F<1>"
+    },
+    {
+      "Z": 74,
+      "symbol": "W",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d4.6s",
+      "groundLevel": "6D<1/2>"
+    },
+    {
+      "Z": 75,
+      "symbol": "Re",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d5.6s",
+      "groundLevel": "7S<3>"
+    },
+    {
+      "Z": 76,
+      "symbol": "Os",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d6.6s",
+      "groundLevel": "6D<9/2>"
+    },
+    {
+      "Z": 77,
+      "symbol": "Ir",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d7.6s",
+      "groundLevel": "5F<5>"
+    },
+    {
+      "Z": 78,
+      "symbol": "Pt",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d9",
+      "groundLevel": "2D<5/2>"
+    },
+    {
+      "Z": 79,
+      "symbol": "Au",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d10",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 80,
+      "symbol": "Hg",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d10.6s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 81,
+      "symbol": "Tl",
+      "charge": 1,
+      "groundShells": "[Xe].4f14.5d10.6s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 82,
+      "symbol": "Pb",
+      "charge": 1,
+      "groundShells": "[Hg].6p",
+      "groundLevel": "2P*<1/2>"
+    },
+    {
+      "Z": 83,
+      "symbol": "Bi",
+      "charge": 1,
+      "groundShells": "[Hg].6p2",
+      "groundLevel": "3P0"
+    },
+    {
+      "Z": 84,
+      "symbol": "Po",
+      "charge": 1,
+      "groundShells": "[Hg].6p3",
+      "groundLevel": "4S*<3/2>"
+    },
+    {
+      "Z": 85,
+      "symbol": "At",
+      "charge": 1,
+      "groundShells": "[Hg].6p4",
+      "groundLevel": "3P<2>"
+    },
+    {
+      "Z": 86,
+      "symbol": "Rn",
+      "charge": 1,
+      "groundShells": "[Hg].6p5",
+      "groundLevel": "2P*<3/2>"
+    },
+    {
+      "Z": 87,
+      "symbol": "Fr",
+      "charge": 1,
+      "groundShells": "[Hg].6p6",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 88,
+      "symbol": "Ra",
+      "charge": 1,
+      "groundShells": "[Rn].7s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 89,
+      "symbol": "Ac",
+      "charge": 1,
+      "groundShells": "[Rn].7s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 90,
+      "symbol": "Th",
+      "charge": 1,
+      "groundShells": "[Rn].6d.7s2",
+      "groundLevel": "2D<3/2>"
+    },
+    {
+      "Z": 91,
+      "symbol": "Pa",
+      "charge": 1,
+      "groundShells": "[Rn].5f2.7s2",
+      "groundLevel": "3H<4>"
+    },
+    {
+      "Z": 92,
+      "symbol": "U",
+      "charge": 1,
+      "groundShells": "[Rn].5f3.7s2",
+      "groundLevel": "4I*<9/2>"
+    },
+    {
+      "Z": 93,
+      "symbol": "Np",
+      "charge": 1,
+      "groundShells": "[Rn].5f4.6d.7s",
+      "groundLevel": "7L<5>"
+    },
+    {
+      "Z": 94,
+      "symbol": "Pu",
+      "charge": 1,
+      "groundShells": "[Rn].5f6.7s",
+      "groundLevel": "8F<1/2>"
+    },
+    {
+      "Z": 95,
+      "symbol": "Am",
+      "charge": 1,
+      "groundShells": "[Rn].5f7.7s",
+      "groundLevel": "9S*<4>"
+    },
+    {
+      "Z": 96,
+      "symbol": "Cm",
+      "charge": 1,
+      "groundShells": "[Rn].5f7.7s2",
+      "groundLevel": "8S*<7/2>"
+    },
+    {
+      "Z": 97,
+      "symbol": "Bk",
+      "charge": 1,
+      "groundShells": "[Rn].5f9.7s",
+      "groundLevel": "7H*<8>"
+    },
+    {
+      "Z": 98,
+      "symbol": "Cf",
+      "charge": 1,
+      "groundShells": "[Rn].5f10.7s",
+      "groundLevel": "6I<17/2>"
+    },
+    {
+      "Z": 99,
+      "symbol": "Es",
+      "charge": 1,
+      "groundShells": "[Rn].5f11.7s",
+      "groundLevel": "5I*<8>"
+    },
+    {
+      "Z": 100,
+      "symbol": "Fm",
+      "charge": 1,
+      "groundShells": "[Rn].5f12.7s",
+      "groundLevel": "4H<13/2>"
+    },
+    {
+      "Z": 101,
+      "symbol": "Md",
+      "charge": 1,
+      "groundShells": "[Rn].5f13.7s",
+      "groundLevel": "3F*<4>"
+    },
+    {
+      "Z": 102,
+      "symbol": "No",
+      "charge": 1,
+      "groundShells": "[Rn].5f14.7s",
+      "groundLevel": "2S<1/2>"
+    },
+    {
+      "Z": 103,
+      "symbol": "Lr",
+      "charge": 1,
+      "groundShells": "[Rn].5f14.7s2",
+      "groundLevel": "1S0"
+    },
+    {
+      "Z": 104,
+      "symbol": "Rf",
+      "charge": 1,
+      "groundShells": "[Rn].5f14.6d.7s2",
+      "groundLevel": "2D<3/2>"
+    },
+    {
+      "Z": 105,
+      "symbol": "Db",
+      "charge": 1,
+      "groundShells": "[Rn].5f14.6d2.7s2",
+      "groundLevel": "3F<2>"
+    },
+    {
+      "Z": 106,
+      "symbol": "Sg",
+      "charge": 1,
+      "groundShells": "[Rn].5f14.6d3.7s2",
+      "groundLevel": "4F<3/2>"
+    },
+    {
+      "Z": 107,
+      "symbol": "Bh",
+      "charge": 1,
+      "groundShells": "[Rn].5f14.6d4.7s2",
+      "groundLevel": "0"
+    },
+    {
+      "Z": 108,
+      "symbol": "Hs",
+      "charge": 1,
+      "groundShells": "[Rn].5f14.6d5.7s2",
+      "groundLevel": "<5/2>"
+    }
+  ]
+}
