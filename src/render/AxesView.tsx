@@ -4,7 +4,13 @@
  * coordenados (xy, yz, xz). Assim, nas vistas frente/topo/lado, o contorno da
  * esfera tangencia os dois eixos visíveis. O centro do átomo fica em (R, R, R).
  *
- * Marcas a cada 50 pm e rótulos a cada 100 pm, medidos a partir da origem.
+ * O raio R vem do orbital ocupado mais externo do átomo em foco (o mesmo das
+ * esferas; ver physics/referenceShell.ts), então os eixos se reajustam a cada
+ * intervenção. Sem nuvem (núcleo nu, nada na cena), usa o 1s do hidrogênio.
+ *
+ * Rótulos a cada 100 pm (com uma marca intermediária a cada 50 pm), medidos a
+ * partir da origem. Em átomos grandes o passo cresce (200, 500, 1000 pm...)
+ * para não passar de ~8 rótulos por eixo.
  * Cores no padrão usual de programas 3D: x vermelho, y verde, z azul.
  *
  * (O GizmoHelper do drei foi testado como indicador de canto, mas assume o
@@ -13,8 +19,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Html, Line } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import type { Vec3 } from '../scene/types';
-import { pmToBohr } from '../physics/units';
+import type { Atom, Vec3 } from '../scene/types';
+import { FALLBACK_REFERENCE, referenceShellOf } from './referenceShellOf';
+import { bohrToPm, pmToBohr } from '../physics/units';
 import { formatNumber } from '../physics/format';
 
 const AXES = [
@@ -23,28 +30,33 @@ const AXES = [
   { name: 'z', color: '#6b9dff', dir: [0, 0, 1] as Vec3, tickDir: [0, 1, 0] as Vec3, rotation: [Math.PI / 2, 0, 0] as Vec3 },
 ];
 
-const TICK_PM = 50;
-const LABEL_EVERY_PM = 100;
+const LABEL_STEPS_PM = [100, 200, 500, 1000, 2000, 5000, 10000];
+const MAX_LABELS = 8;
+
+/** Passo dos rótulos (pm) para um eixo de `lengthPm`: o menor da lista com no máximo MAX_LABELS rótulos. */
+export function labelStepPm(lengthPm: number): number {
+  return LABEL_STEPS_PM.find((s) => lengthPm / s <= MAX_LABELS) ?? LABEL_STEPS_PM[LABEL_STEPS_PM.length - 1]!;
+}
 
 const scale = (v: Vec3, k: number): Vec3 => [v[0] * k, v[1] * k, v[2] * k];
 const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-/**
- * @param atomPosition centro do átomo (a₀)
- * @param boundaryRadius raio da esfera que deve encostar nos planos (a₀)
- */
-export function AxesView({ atomPosition, boundaryRadius }: { atomPosition: Vec3; boundaryRadius: number }) {
-  const R = boundaryRadius;
+/** @param atom átomo em foco (ou `null`): os eixos envolvem a esfera de 99 % dele. */
+export function AxesView({ atom }: { atom: Pick<Atom, 'position' | 'protons' | 'neutrons' | 'electrons'> | null }) {
+  const atomPosition: Vec3 = atom?.position ?? [0, 0, 0];
+  const R = ((atom && referenceShellOf(atom)) ?? FALLBACK_REFERENCE).radii[0.99];
   const origin: Vec3 = [atomPosition[0] - R, atomPosition[1] - R, atomPosition[2] - R];
   const length = 2 * R * 1.25;
   const head = length * 0.03;
   const tickSize = length * 0.012;
 
+  const labelEvery = labelStepPm(bohrToPm(length));
+  const tickPm = labelEvery / 2;
   const ticks = useMemo(() => {
     const out: { pm: number; at: number }[] = [];
-    for (let pm = TICK_PM; pmToBohr(pm) < length - head * 1.5; pm += TICK_PM) out.push({ pm, at: pmToBohr(pm) });
+    for (let pm = tickPm; pmToBohr(pm) < length - head * 1.5; pm += tickPm) out.push({ pm, at: pmToBohr(pm) });
     return out;
-  }, [length, head]);
+  }, [length, head, tickPm]);
 
   // Mesmo cuidado das esferas: <Html> montado no mesmo quadro do Canvas às vezes some.
   const [labelsReady, setLabelsReady] = useState(false);
@@ -78,7 +90,7 @@ export function AxesView({ atomPosition, boundaryRadius }: { atomPosition: Vec3;
           </mesh>
           {ticks.map((t) => {
             const p = scale(a.dir, t.at);
-            const major = t.pm % LABEL_EVERY_PM === 0;
+            const major = t.pm % labelEvery === 0;
             const k = major ? tickSize * 1.6 : tickSize;
             return (
               <Line
@@ -100,7 +112,7 @@ export function AxesView({ atomPosition, boundaryRadius }: { atomPosition: Vec3;
               )}
               {!edgeOn[a.name] &&
                 ticks
-                .filter((t) => t.pm % LABEL_EVERY_PM === 0)
+                .filter((t) => t.pm % labelEvery === 0)
                 .map((t) => (
                   <Html
                     key={`l${t.pm}`}

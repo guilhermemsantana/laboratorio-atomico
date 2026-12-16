@@ -6,13 +6,19 @@
  * Cada esfera é desenhada como uma superfície quase transparente mais um
  * contorno que sempre encara a câmera, para o limite ficar legível de
  * qualquer ângulo.
+ *
+ * Valem para qualquer átomo: o raio vem do orbital ocupado mais externo
+ * (ver physics/referenceShell.ts). Com um elétron só é cálculo exato; com
+ * vários, orbital hidrogenoide com carga efetiva de Slater, rotulado na cena
+ * como "Aproximação (Slater)".
  */
 import { useEffect, useMemo, useState } from 'react';
 import { Billboard, Html, Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { bohrToPm } from '../physics/units';
-import { radiusEnclosingProbability } from '../physics/orbitalSampling';
 import { formatNumber } from '../physics/format';
+import type { Atom } from '../scene/types';
+import { referenceShellOf } from './referenceShellOf';
 
 // Ênfase crescente de dentro para fora (pedido do usuário): 50 % mais clara, 90 % intermediária, 99 % mais marcada,
 // todas discretas para não competir com a nuvem. Linhas quase brancas e desenhadas por cima da nuvem:
@@ -29,11 +35,9 @@ const unitCircle: [number, number, number][] = Array.from({ length: CIRCLE_SEGME
   return [Math.cos(a), Math.sin(a), 0];
 });
 
-export function ProbabilityShells({ n, l, Z }: { n: number; l: number; Z: number }) {
-  const shells = useMemo(
-    () => SHELL_PROBABILITIES.map((s) => ({ ...s, radius: radiusEnclosingProbability(n, l, Z, s.p) })),
-    [n, l, Z],
-  );
+export function ProbabilityShells({ atom }: { atom: Pick<Atom, 'protons' | 'neutrons' | 'electrons'> }) {
+  const ref = referenceShellOf(atom);
+  const shells = useMemo(() => (ref ? SHELL_PROBABILITIES.map((s) => ({ ...s, radius: ref.radii[s.p] })) : []), [ref]);
 
   // Os rótulos <Html> só montam depois do primeiro quadro: montados junto com o
   // Canvas, o drei às vezes perde o primeiro deles.
@@ -42,6 +46,9 @@ export function ProbabilityShells({ n, l, Z }: { n: number; l: number; Z: number
     const id = requestAnimationFrame(() => setLabelsReady(true));
     return () => cancelAnimationFrame(id);
   }, []);
+
+  if (!ref) return null;
+  const approx = ref.nature === 'approximation';
 
   return (
     <group>
@@ -87,6 +94,22 @@ export function ProbabilityShells({ n, l, Z }: { n: number; l: number; Z: number
                 zIndexRange={[5, 0]}
               >
                 {formatNumber(s.p * 100)}% · {formatNumber(bohrToPm(s.radius), { maximumFractionDigits: 0 })} pm
+                {s.p === 0.99 && (
+                  <div style={{ marginTop: 2, fontSize: 10.5 }}>
+                    orbital {ref.label}
+                    {approx && (
+                      <>
+                        {' · '}
+                        <span
+                          className="badge badge-approximation"
+                          title={`Raio calculado com orbital hidrogenoide e carga efetiva de Slater (Zef ≈ ${formatNumber(ref.charge, { maximumFractionDigits: 2 })}). Ignora a correlação entre elétrons; para camadas n ≥ 4 o raio sai maior que o real.${ref.chargeClamped ? ' Aqui a carga efetiva calculada ficou quase nula (elétrons demais para o núcleo) e foi limitada.' : ''}`}
+                        >
+                          Aproximação (Slater) · Zef ≈ {formatNumber(ref.charge, { maximumFractionDigits: 2 })}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                )}
               </Html>
             )}
           </Billboard>
