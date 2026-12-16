@@ -91,3 +91,14 @@ export function sampleOrbitalPoints(req: OrbitalSampleRequest): Float32Array {
   }
   return out;
 }
+
+/**
+ * Raio da esfera que contém a fração `probability` (0 a 1) da probabilidade
+ * radial do orbital. A nuvem NÃO tem borda: a densidade cai exponencialmente
+ * e nunca chega a zero. Esferas de 50 %, 90 % e 99 % servem só de referência
+ * (a de 90 % é a convenção usual dos livros de química para "o tamanho" de um orbital).
+ */
+export function radiusEnclosingProbability(n: number, l: number, Z: number, probability: number): number {
+  if (!(probability > 0 && probability < 1)) throw new RangeError('A probabilidade deve estar entre 0 e 1 (exclusivo).');
+  return invertCdf(buildRadialCdfTable(n, l, Z), probability);
+}

@@ -47,6 +47,7 @@ uma “origem” diferente para o navegador e os experimentos salvos (Fase 4) fi
 | Recentralizar | botão ◎ | `R` |
 | Vistas frente / topo / lado | botões | `1` / `2` / `3` |
 | Rotação automática | botão ⟳ | `G` |
+| Esferas de 50%, 90% e 99% de probabilidade | botão ◌ | `L` |
 | Contador de fps | botão ⏱ | `F` |
 | Fontes e limitações | botão ⓘ | `I` |
 

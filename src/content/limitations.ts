@@ -9,6 +9,10 @@ export const LIMITATIONS: { title: string; text: string }[] = [
     text: 'Cada ponto é uma amostra da densidade de probabilidade |ψ|². O elétron não está em nenhum ponto específico nem gira em órbita; a nuvem mostra onde ele é mais provável de ser encontrado numa medição.',
   },
   {
+    title: 'O átomo não tem borda',
+    text: 'A probabilidade de encontrar o elétron cai exponencialmente com a distância, mas nunca chega a zero. As esferas de 50 %, 90 % e 99 % são calculadas exatamente a partir de |ψ|² e servem de régua visual; a de 90 % é a convenção usual dos livros para o “tamanho” do orbital. Um ou outro ponto pode aparecer além da esfera de 99 %: é esperado (1 % dos pontos).',
+  },
+  {
     title: 'Núcleo ampliado',
     text: 'No modo didático o núcleo é desenhado 5.000 vezes maior que o real. Em escala real ele seria cerca de 63.000 vezes menor que o raio de Bohr, invisível nesta distância.',
   },
