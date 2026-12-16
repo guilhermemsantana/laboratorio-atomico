@@ -17,8 +17,8 @@ export function AtomView({ atom }: { atom: Atom }) {
       {orbitals.map((o) => (
         <OrbitalCloud key={`${o.n}${o.l}${o.m}`} Z={o.Z} n={o.n} l={o.l} m={o.m} count={count} seed={seed} />
       ))}
-      {showShells &&
-        orbitals.map((o) => <ProbabilityShells key={`shell-${o.n}${o.l}${o.m}`} n={o.n} l={o.l} Z={o.Z} />)}
+      {/* Esferas de 50/90/99 % do orbital ocupado mais externo, para qualquer átomo (com vários elétrons, aproximação de Slater). */}
+      {showShells && <ProbabilityShells atom={atom} />}
     </group>
   );
 }
