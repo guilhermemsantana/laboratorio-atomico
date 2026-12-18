@@ -126,6 +126,12 @@ export function PeriodicTableDialog() {
   };
 
   const close = () => {
+    // Tira o foco do diálogo já, no mesmo evento (Esc ou botão), sem esperar o
+    // efeito do React rodar: senão há um instante em que o foco fica no campo
+    // de busca escondido e os atalhos de teclado são ignorados.
+    const d = ref.current;
+    const active = document.activeElement;
+    if (d && active instanceof HTMLElement && d.contains(active)) active.blur();
     setQuery('');
     setOpen(false);
   };
