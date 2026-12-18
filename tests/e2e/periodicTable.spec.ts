@@ -54,6 +54,27 @@ test.describe('trocar de elemento pela tabela periódica', () => {
     await expect(title(app)).toHaveText('Íon berílio Be⁺');
   });
 
+  test('fechar a tabela com Esc ou com o botão também devolve os atalhos', async ({ app }) => {
+    const dialog = app.getByRole('dialog', { name: 'Tabela periódica' });
+    const search = app.getByRole('searchbox', { name: /Buscar elemento/ });
+    const focusInsideDialog = () => app.evaluate(() => Boolean(document.activeElement?.closest('dialog')));
+
+    await app.keyboard.press('t');
+    await app.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    expect(await focusInsideDialog(), 'foco dentro da tabela depois do Esc').toBe(false);
+    await app.keyboard.press('n');
+    await expect(title(app)).toHaveText('Hidrogênio-2');
+
+    await app.getByRole('button', { name: 'Tabela', exact: true }).click();
+    await search.fill('ne');
+    await dialog.getByRole('button', { name: 'Fechar' }).click();
+    await expect(dialog).toBeHidden();
+    expect(await focusInsideDialog(), 'foco dentro da tabela depois de Fechar').toBe(false);
+    await app.keyboard.press('ControlOrMeta+z');
+    await expect(title(app)).toHaveText('Hidrogênio-1');
+  });
+
   test('busca sem resultado avisa e não muda o átomo', async ({ app }) => {
     await app.keyboard.press('t');
     const dialog = app.getByRole('dialog', { name: 'Tabela periódica' });
