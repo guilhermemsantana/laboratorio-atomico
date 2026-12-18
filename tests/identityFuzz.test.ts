@@ -177,8 +177,17 @@ function checkIdentity(id: AtomIdentity, s: Shadow, where: string) {
     if (conf.kind === 'ok') {
       expect(conf.configuration.electrons, where).toBe(s.e);
       expect(conf.configuration.subshells.reduce((n, o) => n + o.electrons, 0), where).toBe(s.e);
-      // Neutro: vem dos dados (medido ou teórico); íon: regra didática rotulada.
-      const allowed = charge !== 0 ? ['ion-rule'] : s.Z > 108 ? ['data-theoretical', 'aufbau'] : ['data', 'data-theoretical'];
+      // Neutro: vem dos dados (medido ou teórico). Cátion +1 com configuração publicada: também dos dados (D11).
+      // Demais íons: regra didática rotulada.
+      const cationData = charge === 1 && getElement(s.Z)?.cationGroundStateConfiguration;
+      const allowed =
+        charge !== 0 && !cationData
+          ? ['ion-rule']
+          : cationData
+            ? ['data', 'data-theoretical']
+            : s.Z > 108
+              ? ['data-theoretical', 'aufbau']
+              : ['data', 'data-theoretical'];
       expect(allowed, where).toContain(conf.configuration.basis);
     }
   }
