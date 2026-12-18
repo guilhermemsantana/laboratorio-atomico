@@ -85,8 +85,11 @@ describe('busca de elementos', () => {
 });
 
 describe('categoria', () => {
+  // Textos brutos antigos não cabem mais no tipo (category virou slug); o teste força o tipo de propósito.
   const fake = (category: string | null) =>
-    ({ ...getElement(1)!, category: category === null ? null : { value: category, source: 'x' } });
+    ({ ...getElement(1)!, category: category === null ? null : { value: category, source: 'x' } }) as Parameters<
+      typeof categoryOf
+    >[0];
 
   it('aceita slug e texto bruto da fonte', () => {
     expect(categoryOf(fake('noble-gas'))).toBe('noble-gas');

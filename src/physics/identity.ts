@@ -102,7 +102,12 @@ export function deriveIdentity({ protons: Z, neutrons: N, electrons, element, nu
   const A = Z + N;
   const charge = Z - electrons;
   const warnings: Warning[] = [];
-  const configuration = electronConfiguration({ Z, electrons, neutralFromData: element?.groundStateConfiguration ?? null });
+  const configuration = electronConfiguration({
+    Z,
+    electrons,
+    neutralFromData: element?.groundStateConfiguration ?? null,
+    cationFromData: element?.cationGroundStateConfiguration ?? null,
+  });
   const ionKind: IonKind | null = Z >= 1 && electrons > 0 && charge !== 0 ? (charge > 0 ? 'cation' : 'anion') : null;
   const base = { element, Z, N, electrons, massNumber: A, charge, warnings, ionKind, configuration };
 

@@ -2,15 +2,14 @@
  * Adaptador: PubChem Periodic Table (NIH/NCBI).
  *
  * ATENÇÃO (decisão D9): o PubChem agrega várias fontes (CIAAW, NIST, IAEA,
- * Jefferson Lab, Los Alamos), cada uma com seus termos. Esta primeira versão
- * importa só valores numéricos e datas, marcados com a fonte "PubChem". A
- * frente E deve refinar a atribuição campo a campo usando a API de anotações
- * do PubChem, que informa a fonte original de cada valor.
+ * Jefferson Lab, Los Alamos), cada uma com seus termos. Importamos só valores
+ * numéricos e datas, marcados aqui com a fonte "PubChem"; o build troca essa
+ * fonte pela original, campo a campo, com pubchem-attribution.ts.
  *
  * Não importamos a massa atômica do PubChem: a fonte oficial é o CIAAW.
  * Não importamos textos descritivos (D9).
  */
-import type { Element, Source } from '../../../src/data/schema';
+import type { Element, ElementCategory, Source } from '../../../src/data/schema';
 import { num, today } from '../lib';
 
 export const PUBCHEM_URL = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON';
@@ -28,6 +27,33 @@ export function pubchemSource(accessedAt = today()): Source {
     accessedAt,
     provenance: 'pipeline',
   };
+}
+
+/** GroupBlock do PubChem → slug estável usado no app. Texto desconhecido vira null. */
+const CATEGORY: Record<string, ElementCategory> = {
+  'alkali metal': 'alkali-metal',
+  'alkaline earth metal': 'alkaline-earth-metal',
+  'transition metal': 'transition-metal',
+  'post-transition metal': 'post-transition-metal',
+  metalloid: 'metalloid',
+  nonmetal: 'nonmetal',
+  halogen: 'halogen',
+  'noble gas': 'noble-gas',
+  lanthanide: 'lanthanide',
+  actinide: 'actinide',
+};
+
+/** "[Ar]4s2 3d6" → "[Ar] 4s2 3d6" (formato do esquema). Sufixos "(predicted)" saem. */
+export function normalizePubchemConfiguration(raw: string): string | null {
+  const parts = raw
+    .replace(/\((predicted|calculated)\)/gi, ' ')
+    .replace(/\]/g, '] ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return null;
+  for (const p of parts) if (!/^\[[A-Z][a-z]?\]$/.test(p) && !/^\d+[spdfg]\d+$/.test(p)) return null;
+  return parts.join(' ');
 }
 
 type PubchemTable = { Table: { Columns: { Column: string[] }; Row: { Cell: string[] }[] } };
@@ -68,14 +94,14 @@ export function parsePubchem(json: string): Map<number, ElementPatch> {
     const melt = num(get('MeltingPoint'));
     const boil = num(get('BoilingPoint'));
     const dens = num(get('Density'));
-    // Configurações marcadas "(predicted)" ou "(calculated)" são teóricas: guardamos sem o sufixo e com nota.
+    // Configurações marcadas "(predicted)" ou "(calculated)" são teóricas.
     const configRaw = get('ElectronConfiguration').trim();
     const configTheoretical = /\((predicted|calculated)\)/i.test(configRaw);
-    const config = configRaw.replace(/\s*\((predicted|calculated)\)\s*/gi, ' ').trim();
-    const category = get('GroupBlock').trim();
+    const config = normalizePubchemConfiguration(configRaw);
+    const category = CATEGORY[get('GroupBlock').trim().toLowerCase()] ?? null;
 
     out.set(Z, {
-      category: wrap(category || null),
+      category: wrap(category),
       electronegativityPauling: wrap(num(get('Electronegativity'))),
       atomicRadiusPm: wrap(radius !== null && radius > 0 ? radius : null),
       ionizationEnergiesEv: wrap(ie !== null && ie > 0 ? [ie] : null),
@@ -88,7 +114,7 @@ export function parsePubchem(json: string): Map<number, ElementPatch> {
       yearDiscovered: wrap(year),
       groundStateConfiguration: config
         ? configTheoretical
-          ? { value: config, source: src, note: 'Configuração teórica (prevista ou calculada), não medida.' }
+          ? { value: config, source: src, predicted: true, note: 'Configuração teórica (prevista ou calculada), não medida.' }
           : { value: config, source: src }
         : null,
     });

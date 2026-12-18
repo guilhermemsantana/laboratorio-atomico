@@ -41,7 +41,9 @@ export function validateDatasets(raw: Raw): string[] {
   elements.forEach((e, i) => {
     if (e.Z !== i + 1) errors.push(`elements.json: posição ${i} tem Z=${e.Z} (esperado ${i + 1})`);
     const w = e.standardAtomicWeight?.value;
-    if (w?.interval && !(w.interval[0] <= w.conventional + 5e-4 && w.conventional - 5e-4 <= w.interval[1])) {
+    // O valor abreviado ± sua incerteza precisa encostar no intervalo (ex.: Tl: 204,38 ± 0,01 e [204,382; 204,385]).
+    const tol = (w?.conventionalUncertainty ?? 5e-4) + 1e-9;
+    if (w?.interval && !(w.interval[0] <= w.conventional + tol && w.conventional - tol <= w.interval[1])) {
       errors.push(`elements.json: Z=${e.Z} valor convencional fora do intervalo`);
     }
   });
@@ -74,6 +76,31 @@ export function validateDatasets(raw: Raw): string[] {
     if (!nu.data.nuclides.some((n) => n.Z === Z)) errors.push(`nuclides.json: cobertura completa declarada para Z=${Z} sem nuclídeos`);
   }
   checkSources('nuclides.json', nu.data.header, nu.data.nuclides, errors);
+
+  // Consistência cruzada (plano, seção 9.1): a média das massas isotópicas (IAEA), ponderada pelas
+  // abundâncias, deve cair dentro do valor abreviado do CIAAW ± sua incerteza. Usamos o abreviado porque
+  // as abundâncias da IAEA são anteriores às revisões de 2024 do CIAAW (Gd, Lu).
+  const weighted = new Map<number, { sum: number; ab: number }>();
+  for (const n of nu.data.nuclides) {
+    const ab = n.naturalAbundancePercent?.value.value;
+    const m = n.atomicMassU?.value;
+    if (ab === undefined || ab === null || m === undefined) continue;
+    const acc = weighted.get(n.Z) ?? { sum: 0, ab: 0 };
+    acc.sum += ab * m;
+    acc.ab += ab;
+    weighted.set(n.Z, acc);
+  }
+  for (const e of elements) {
+    const w = e.standardAtomicWeight?.value;
+    const acc = weighted.get(e.Z);
+    if (!w || !acc || w.conventionalUncertainty === undefined || w.conventionalUncertainty === null) continue;
+    const mean = acc.sum / acc.ab;
+    if (Math.abs(mean - w.conventional) > w.conventionalUncertainty + 1e-9) {
+      errors.push(
+        `elements.json: Z=${e.Z} massa padrão ${w.conventional} ± ${w.conventionalUncertainty} não bate com a média isotópica ${mean.toFixed(6)}`,
+      );
+    }
+  }
 
   // Constantes: fontes declaradas.
   const constDeclared = new Set(co.data.header.sources.map((s) => s.id));

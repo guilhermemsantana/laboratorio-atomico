@@ -9,7 +9,7 @@ export const SEED_DIR = join(ROOT, 'scripts', 'data', 'seed');
 export const OUT_DIR = join(ROOT, 'src', 'data');
 
 /** Versão dos dados: AAAA.MM-revisão. Incrementar a revisão a cada regeneração publicada. */
-export const DATA_VERSION = '2026.12-1';
+export const DATA_VERSION = '2026.12-2';
 
 export function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, 'utf8')) as T;

@@ -309,6 +309,11 @@ export interface ConfigurationInput {
   electrons: number;
   /** Configuração do átomo neutro nos dados, como em `Element.groundStateConfiguration`. */
   neutralFromData: { value: string; source: string; note?: string; predicted?: boolean } | null;
+  /**
+   * Configuração do cátion +1 nos dados (`Element.cationGroundStateConfiguration`), quando houver.
+   * Com elétrons = Z − 1 ela vale no lugar da regra didática (decisão D11).
+   */
+  cationFromData?: { value: string; source: string; note?: string; predicted?: boolean } | null;
 }
 
 export type ConfigurationResult =
@@ -324,7 +329,12 @@ const sameOccupancy = (a: SubshellOccupancy[], b: SubshellOccupancy[]) =>
  * Configuração eletrônica do estado fundamental de um átomo ou íon.
  * Sem núcleo (Z = 0), elétrons não formam configuração: `no-nucleus`.
  */
-export function electronConfiguration({ Z, electrons, neutralFromData }: ConfigurationInput): ConfigurationResult {
+export function electronConfiguration({
+  Z,
+  electrons,
+  neutralFromData,
+  cationFromData = null,
+}: ConfigurationInput): ConfigurationResult {
   if (Z < 1) return { kind: 'no-nucleus' };
   if (electrons <= 0) return { kind: 'no-electrons' };
   if (electrons > MAX_MODELED_ELECTRONS) {
@@ -353,7 +363,25 @@ export function electronConfiguration({ Z, electrons, neutralFromData }: Configu
     if (!neutral) notes.push('A configuração publicada nos dados não pôde ser lida; usada a ordem de Aufbau.');
   }
 
-  if (neutral && neutralFromData) {
+  // Cátion +1 publicado nos dados: usa direto, sem regra.
+  let cation: SubshellOccupancy[] | null = null;
+  if (cationFromData && electrons === Z - 1) {
+    try {
+      cation = parseConfiguration(cationFromData.value);
+      if (totalElectrons(cation) !== electrons) cation = null;
+    } catch {
+      cation = null;
+    }
+  }
+
+  if (cation && cationFromData) {
+    occ = cation;
+    source = cationFromData.source;
+    sourceText = cationFromData.value;
+    const theoretical = cationFromData.predicted ?? cationFromData.note !== undefined;
+    basis = theoretical ? 'data-theoretical' : 'data';
+    if (theoretical) notes.push(cationFromData.note ?? 'Configuração teórica, não medida.');
+  } else if (neutral && neutralFromData) {
     source = neutralFromData.source;
     sourceText = neutralFromData.value;
     // `predicted: true` marca valor teórico; dados antigos sem o campo usavam só a nota.

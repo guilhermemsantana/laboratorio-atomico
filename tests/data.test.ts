@@ -108,7 +108,8 @@ describe('adaptador PubChem', () => {
     });
     const og = parsePubchem(json).get(118)!;
     expect(og.standardState).toBeNull();
-    expect(og.groundStateConfiguration?.value).toBe('[Rn]7s2 7p6 5f14 6d10');
+    expect(og.groundStateConfiguration?.value).toBe('[Rn] 7s2 7p6 5f14 6d10');
+    expect(og.groundStateConfiguration?.predicted).toBe(true);
     expect(og.groundStateConfiguration?.note).toMatch(/teórica/);
   });
 });
