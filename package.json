@@ -18,7 +18,8 @@
     "data:fetch": "tsx scripts/data/fetch.ts",
     "data:build": "tsx scripts/data/build.ts",
     "data:validate": "tsx scripts/data/validate.ts",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run data:validate"
+    "check": "npm run lint && npm run typecheck && npm run test && npm run data:validate",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -32,6 +33,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

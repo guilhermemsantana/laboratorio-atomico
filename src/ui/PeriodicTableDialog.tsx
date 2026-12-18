@@ -83,14 +83,28 @@ export function PeriodicTableDialog() {
   const [query, setQuery] = useState('');
   const [hoverCategory, setHoverCategory] = useState<CategoryId | null>(null);
 
+  // Elemento que tinha o foco antes de abrir: recebe o foco de volta ao fechar.
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (open && !d.open) {
+      returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       d.showModal();
       inputRef.current?.focus();
     }
-    if (!open && d.open) d.close();
+    if (!open) {
+      if (d.open) d.close();
+      // O Safari (WebKit) deixa o foco no campo de busca escondido depois do
+      // close(); como os atalhos ignoram teclas vindas de campos de texto, eles
+      // parariam de funcionar. Tira o foco do diálogo e devolve ao anterior.
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && d.contains(active)) active.blur();
+      const back = returnFocusRef.current;
+      returnFocusRef.current = null;
+      if (back && back !== document.body && back.isConnected && !d.contains(back)) back.focus();
+    }
   }, [open]);
 
   const results = useMemo(() => searchElements(query, ELEMENTS), [query]);

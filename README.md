@@ -31,6 +31,7 @@ uma “origem” diferente para o navegador e os experimentos salvos (Fase 4) fi
 | `npm run build` | Valida os dados, checa tipos e gera o site estático em `dist/` |
 | `npm run preview` | Serve o `dist/` em <http://localhost:4173> |
 | `npm test` | Testes automatizados (Vitest) |
+| `npm run test:e2e` | Testes de interface (Playwright) no Chromium e no WebKit (motor do Safari). Na primeira vez: `npx playwright install chromium webkit` |
 | `npm run lint` / `npm run typecheck` | ESLint (inclui a regra de dependência entre módulos) / TypeScript |
 | `npm run check` | Tudo acima, como no CI |
 | `npm run data:fetch` | Baixa as fontes científicas (precisa de internet) |
