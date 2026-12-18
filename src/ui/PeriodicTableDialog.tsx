@@ -15,6 +15,7 @@ import {
   categoryOf,
   defaultIsotope,
   describeIsotopeChoice,
+  describePlacement,
   gridPosition,
   searchElements,
   type CategoryId,
@@ -51,6 +52,7 @@ function ElementCell({
   const title = [
     `${name} (${symbol}), Z = ${Z}`,
     category ? CATEGORIES[category].label : 'Categoria: dado indisponível',
+    describePlacement(element),
     A !== null ? `Carrega ${name.toLowerCase()}-${A}.` : '',
     describeIsotopeChoice(choice),
   ]

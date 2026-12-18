@@ -4,6 +4,7 @@ import {
   allElements,
   categoryOf,
   defaultIsotope,
+  describePlacement,
   gridPosition,
   normalize,
   searchElements,
@@ -115,5 +116,17 @@ describe('isótopo carregado pela tabela', () => {
       const c = defaultIsotope(Z);
       if (c.kind !== 'unavailable') expect(c.N).toBeGreaterThanOrEqual(0);
     }
+  });
+});
+
+describe('tooltip de posição', () => {
+  it('lantanídeos e actinídeos aparecem como série separada, não como dado ausente', () => {
+    expect(describePlacement(getElement(57))).toMatch(/^Série separada/);
+    expect(describePlacement(getElement(92))).toMatch(/^Série separada/);
+    expect(describePlacement(getElement(26))).toBe('Grupo 8, período 4');
+  });
+
+  it('todos os 118 elementos carregam algum isótopo', () => {
+    for (let Z = 1; Z <= 118; Z++) expect(defaultIsotope(Z).kind).not.toBe('unavailable');
   });
 });

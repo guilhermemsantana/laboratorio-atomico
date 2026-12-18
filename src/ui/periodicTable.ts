@@ -3,7 +3,7 @@
  * grade, categorias (cores são convenção visual), busca e escolha do isótopo
  * que um clique carrega. Sem React, para ser testada direto.
  */
-import { getElement, nuclidesFile, type Element, type Nuclide } from '../data';
+import { getElement, mostAbundantNuclide, type Element } from '../data';
 import { MAX_Z } from '../scene/types';
 
 // ─── Posição na grade ────────────────────────────────────────────────────────
@@ -138,59 +138,20 @@ export function searchElements(query: string, elements: SearchableElement[] = al
 export type IsotopeChoice =
   | { kind: 'most-abundant'; N: number; source: string }
   | { kind: 'longest-lived'; N: number; source: string }
-  | { kind: 'estimated-from-weight'; N: number; source: string }
   | { kind: 'unavailable' };
 
-const nuclidesByZ = new Map<number, Nuclide[]>();
-for (const n of nuclidesFile.nuclides) {
-  const list = nuclidesByZ.get(n.Z) ?? [];
-  list.push(n);
-  nuclidesByZ.set(n.Z, list);
-}
-
-const abundance = (n: Nuclide): number | null => {
-  const a = n.naturalAbundancePercent?.value;
-  if (!a) return null;
-  return a.value ?? (a.range ? (a.range[0] + a.range[1]) / 2 : null);
-};
-
-/** Meia-vida para comparação: estável = infinita. */
-const lifetime = (n: Nuclide): number | null => {
-  const hl = n.halfLife?.value;
-  if (!hl) return null;
-  return hl.kind === 'stable' ? Infinity : hl.seconds;
-};
-
 /**
- * Isótopo que um clique na tabela carrega, em ordem de preferência:
- *  1. o de maior abundância natural (dado medido);
- *  2. sem abundância, o de maior meia-vida (dado medido);
- *  3. sem dados de isótopos, N = massa atômica padrão arredondada − Z
- *     (estimativa, dita como tal na interface);
- *  4. sem nada disso: indisponível (a célula não carrega).
+ * Isótopo que um clique na tabela carrega (regra de `mostAbundantNuclide`, frente E):
+ * o de maior abundância natural; sem abundância, o de maior meia-vida;
+ * sem dados de isótopos, indisponível (a célula não carrega).
  */
 export function defaultIsotope(Z: number): IsotopeChoice {
-  const list = nuclidesByZ.get(Z) ?? [];
-  let best: { n: Nuclide; v: number } | null = null;
-  for (const n of list) {
-    const v = abundance(n);
-    if (v !== null && v > 0 && (!best || v > best.v)) best = { n, v };
-  }
-  if (best) return { kind: 'most-abundant', N: best.n.N, source: best.n.naturalAbundancePercent!.source };
-
-  best = null;
-  for (const n of list) {
-    const v = lifetime(n);
-    if (v !== null && (!best || v > best.v)) best = { n, v };
-  }
-  if (best) return { kind: 'longest-lived', N: best.n.N, source: best.n.halfLife!.source };
-
-  const weight = getElement(Z)?.standardAtomicWeight;
-  if (weight) {
-    const N = Math.round(weight.value.conventional) - Z;
-    if (N >= 0) return { kind: 'estimated-from-weight', N, source: weight.source };
-  }
-  return { kind: 'unavailable' };
+  const found = mostAbundantNuclide(Z);
+  if (!found) return { kind: 'unavailable' };
+  const { nuclide, reason } = found;
+  return reason === 'natural-abundance'
+    ? { kind: 'most-abundant', N: nuclide.N, source: nuclide.naturalAbundancePercent!.source }
+    : { kind: 'longest-lived', N: nuclide.N, source: nuclide.halfLife!.source };
 }
 
 export function describeIsotopeChoice(choice: IsotopeChoice): string {
@@ -198,10 +159,17 @@ export function describeIsotopeChoice(choice: IsotopeChoice): string {
     case 'most-abundant':
       return 'Carrega o átomo neutro no isótopo de maior abundância natural.';
     case 'longest-lived':
-      return 'Sem abundância natural nos dados: carrega o isótopo de maior meia-vida conhecida.';
-    case 'estimated-from-weight':
-      return 'Abundância dos isótopos: dado indisponível. Carrega uma estimativa (massa atômica padrão arredondada), que pode não ser o isótopo mais comum.';
+      return 'Não existe na natureza em quantidade medida: carrega o isótopo de maior meia-vida conhecida.';
     case 'unavailable':
       return 'Isótopos deste elemento: dado indisponível. Ainda não é possível carregá-lo pela tabela.';
   }
+}
+
+/** Grupo e período para o tooltip. Sem grupo no bloco f = série separada (lantanídeos/actinídeos), não dado ausente. */
+export function describePlacement(element: Element | null): string {
+  if (!element) return '';
+  const period = element.period ? `período ${element.period.value}` : 'período: dado indisponível';
+  if (element.group) return `Grupo ${element.group.value}, ${period}`;
+  if (element.block?.value === 'f') return `Série separada, fora dos grupos; ${period}`;
+  return `Grupo: dado indisponível; ${period}`;
 }
